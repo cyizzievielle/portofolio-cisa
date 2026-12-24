@@ -35,117 +35,81 @@ export function LiveStatus({
   activities: Activity[];
 }) {
   const { dark } = useTheme();
-  
-  const textMuted = dark ? "text-rose-200/50" : "text-[#7a6188]/80";
+  const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
 
-  const vsCodeActivity = activities.find(
-    (act) => act.name === "Visual Studio Code"
-  );
+  const vsCodeActivity = activities.find((act) => act.name === "Visual Studio Code");
 
-  if (!spotify && !vsCodeActivity) {
-    return null; // Keep it clean if no active status!
-  }
+  if (!spotify && !vsCodeActivity) return null;
 
   return (
-    <div className="mt-5 flex flex-col gap-2.5 sm:gap-3.5 text-left w-full max-w-xs mx-auto animate-fade-up">
+    <div className="mt-3 flex w-full flex-col gap-2 text-left animate-fade-up">
       <style>{`
         @keyframes soundWave {
           0%, 100% { height: 3px; }
-          50% { height: 13px; }
+          50% { height: 12px; }
         }
         .wave-bar {
           width: 2px;
           border-radius: 1px;
-          animation: soundWave 0.8s ease-in-out infinite;
+          animation: soundWave 0.9s ease-in-out infinite;
         }
       `}</style>
 
-      {/* VS Code Coding Activity */}
       {vsCodeActivity && (
         <div
-          className={`flex items-center gap-2.5 rounded-full border p-2 px-3.5 transition-all duration-300 sm:rounded-[22px] sm:p-3 sm:gap-3.5 ${
+          className={`flex items-center gap-2.5 rounded-xl border p-2 transition-all duration-300 ${
             dark
-              ? "border-sky-500/10 bg-sky-950/15"
-              : "border-sky-100 bg-sky-50/30"
+              ? "border-white/[0.07] bg-white/[0.03]"
+              : "border-[#1c171e]/[0.07] bg-[#faf8f5]/80"
           }`}
         >
-          <div className="flex h-6 w-6 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full sm:rounded-xl bg-sky-500/10 text-sky-500 text-sm sm:text-lg">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-base text-sky-500">
             <VscVscode />
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="hidden sm:block text-[10px] font-black uppercase tracking-widest text-sky-500">
-              Active Workspace
+          <div className="min-w-0 flex-1">
+            <p className="font-mono-meta text-[9px] uppercase tracking-[0.2em] text-sky-500">
+              VS Code
             </p>
-            <h4 className="hidden sm:block text-xs font-black text-rose-500 truncate mt-0.5">
-              Visual Studio Code
-            </h4>
-            
-            {/* Mobile Layout (inline) */}
-            <p className="sm:hidden text-xs font-semibold truncate text-rose-500">
-              <span className="text-sky-500 font-bold mr-1">VS Code:</span>
-              <span className={dark ? "text-rose-100" : "text-[#4a3558]"}>
-                {vsCodeActivity.details || "Coding"}
-              </span>
-            </p>
-
-            {/* Desktop Layout */}
-            <p className={`hidden sm:block text-xs mt-0.5 truncate ${textMuted}`}>
-              {vsCodeActivity.details || "Editing files"}
+            <p className={`truncate text-xs font-medium ${dark ? "text-[#f5f0eb]" : "text-[#1c171e]"}`}>
+              {vsCodeActivity.details || "Editing workspace"}
             </p>
           </div>
         </div>
       )}
 
-      {/* Spotify Music Activity */}
       {spotify && (
         <div
-          className={`flex items-center gap-2.5 rounded-full border p-2 px-3.5 transition-all duration-300 sm:rounded-[22px] sm:p-3 sm:gap-3.5 ${
+          className={`flex items-center gap-2.5 rounded-xl border p-2 transition-all duration-300 ${
             dark
-              ? "border-emerald-500/10 bg-emerald-950/15"
-              : "border-emerald-100 bg-emerald-50/30"
+              ? "border-white/[0.07] bg-white/[0.03]"
+              : "border-[#1c171e]/[0.07] bg-[#faf8f5]/80"
           }`}
         >
-          <div className="relative h-6 w-6 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full sm:rounded-xl shadow-sm">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-sm">
             <img
               src={spotify.album_art_url}
               alt={spotify.album}
-              className="h-full w-full object-cover animate-[spin_12s_linear_infinite]"
+              className="h-full w-full object-cover animate-[spin_14s_linear_infinite]"
             />
-            <div className="absolute inset-0 bg-black/10 flex items-center justify-center sm:hidden">
-              <FaSpotify className="text-emerald-400 text-[10px]" />
-            </div>
-            <div className="absolute inset-0 bg-black/10 hidden sm:flex items-center justify-center">
-              <FaSpotify className="text-emerald-400 text-base" />
+            <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+              <FaSpotify className="text-xs text-emerald-400" />
             </div>
           </div>
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="hidden sm:inline text-[10px] font-black uppercase tracking-widest text-emerald-500">
-                Listening to Spotify
+              <span className="font-mono-meta text-[9px] uppercase tracking-[0.2em] text-emerald-500">
+                Now Playing
               </span>
-              <span className="sm:hidden text-emerald-500 font-bold text-xs">Spotify:</span>
-              
-              {/* Sound Wave */}
-              <div className="flex items-end gap-0.5 h-3 pb-0.5 shrink-0">
+              <div className="flex h-3 shrink-0 items-end gap-0.5">
                 <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0s" }} />
-                <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0.15s" }} />
-                <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0.3s" }} />
-                <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0.1s" }} />
+                <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0.18s" }} />
+                <span className="wave-bar bg-emerald-400" style={{ animationDelay: "0.34s" }} />
               </div>
             </div>
-
-            {/* Desktop Layout */}
-            <h4 className="hidden sm:block text-xs font-black text-rose-500 truncate mt-0.5">
+            <p className={`truncate text-xs font-semibold ${dark ? "text-[#f5f0eb]" : "text-[#1c171e]"}`}>
               {spotify.song}
-            </h4>
-            <p className={`hidden sm:block text-xs mt-0.5 truncate ${textMuted}`}>
-              by {spotify.artist}
             </p>
-
-            {/* Mobile Layout (inline) */}
-            <p className={`sm:hidden text-xs font-semibold truncate ${dark ? "text-rose-100" : "text-[#4a3558]"}`}>
-              {spotify.song} <span className="text-[10px] opacity-60 font-normal">by {spotify.artist}</span>
-            </p>
+            <p className={`truncate text-[11px] ${muted}`}>{spotify.artist}</p>
           </div>
         </div>
       )}

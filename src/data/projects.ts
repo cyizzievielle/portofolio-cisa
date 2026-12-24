@@ -1,35 +1,120 @@
+import type { FeatureIconKey } from "../components/ui/CustomIcons";
+
+export type ProjectFeature = {
+  icon: FeatureIconKey;
+  title: string;
+  detail?: string;
+};
+
 export type Project = {
   title: string;
   category: string;
   year: string;
   desc: string;
   tech: string[];
-  features: string[];
+  features: ProjectFeature[];
   image?: string;
   images?: string[];
   prefix?: string;
   github?: string;
   live?: string;
   accent: string;
+  icon: FeatureIconKey;
+  type: "Bots" | "Websites" | "Systems";
 };
 
 export const projects: Project[] = [
   {
+    title: "Aiyselle Store",
+    category: "E-Commerce Web App",
+    year: "2026",
+    type: "Websites",
+    icon: "store",
+    desc: "A full-stack digital storefront and e-commerce web application built with Next.js, Prisma, and Supabase. Features dynamic product catalogs, QR payment generation, order tracking, analytics charts, and an admin management dashboard.",
+    tech: ["Next.js", "TypeScript", "Prisma", "Supabase", "Tailwind"],
+    features: [
+      { icon: "store", title: "Curated Storefront", detail: "Modern, responsive product catalog with smooth Framer Motion transitions" },
+      { icon: "cart", title: "Order & Checkout Flow", detail: "Streamlined cart management, QR code payment generation, and instant receipts" },
+      { icon: "shield", title: "Secure Authentication", detail: "JWT/Jose sessions, bcrypt password hashing, and role-based access control" },
+      { icon: "chart", title: "Admin Analytics", detail: "Interactive Recharts dashboards for sales, products, and order monitoring" },
+      { icon: "database", title: "PostgreSQL & Prisma", detail: "Type-safe database layer powered by Supabase PostgreSQL" },
+    ],
+    github: "https://github.com/cyizzievielle/aiyselle-store",
+    live: "https://aiyselle-store.vercel.app",
+    accent: "from-[#d8b4a0] via-[#b86b77] to-[#6d4c6b]",
+  },
+  {
+    title: "Savoir Website",
+    category: "Community Website",
+    year: "2026",
+    type: "Websites",
+    icon: "globe",
+    desc: "The official web hub for the Savoir Discord community, deployed on Cloudflare Pages with serverless Functions & KV storage for live member reviews, admin moderation, Hall of Fame leaderboards, staff profiles, and event showcases.",
+    tech: ["HTML/CSS", "JavaScript", "Cloudflare Pages", "Workers KV"],
+    features: [
+      { icon: "globe", title: "Editorial Community Hub", detail: "Refined landing page introducing Savoir's events, culture, and guidelines" },
+      { icon: "users", title: "Staff & Hall of Fame", detail: "Automated leaderboard sync and interactive staff profile showcases" },
+      { icon: "sparkle", title: "Live Member Reviews", detail: "Serverless review submission backed by Cloudflare Workers KV" },
+      { icon: "shield", title: "Admin Moderation Portal", detail: "Protected admin interface for curating and moderating member reviews" },
+      { icon: "book", title: "Rules & FAQ Archive", detail: "Structured community handbook for smooth member onboarding" },
+    ],
+    github: "https://github.com/cyizzievielle/savoirweb",
+    live: "https://savoircommunity.pages.dev",
+    accent: "from-[#c9b1bd] via-[#8b6b8f] to-[#3f3149]",
+  },
+  {
+    title: "Poem by Cyizzie",
+    category: "Creative Writing Space",
+    year: "2026",
+    type: "Websites",
+    icon: "quill",
+    desc: "Cyizzie Ink — an intimate, poetic web anthology crafted for quiet reading. Designed with atmospheric typography, gentle motion, and a calm minimalist layout that lets every stanza breathe.",
+    tech: ["Web Design", "Typography", "CSS Animation", "Cloudflare Pages"],
+    features: [
+      { icon: "quill", title: "Curated Poetry Anthology", detail: "Thoughtfully typeset poems organized for effortless reading" },
+      { icon: "palette", title: "Atmospheric Editorial UI", detail: "Minimalist serif typography paired with soft ambient transitions" },
+      { icon: "book", title: "Distraction-Free Reading", detail: "Calm layout tuned for comfort across desktop and mobile screens" },
+      { icon: "sparkle", title: "Interactive Micro-Animations", detail: "Delicate reveal choreography that complements the mood of each piece" },
+    ],
+    live: "https://cyizzieink.pages.dev/",
+    accent: "from-[#e2c6b8] via-[#b88b8d] to-[#5e4652]",
+  },
+  {
+    title: "Savoir Bot",
+    category: "Discord Community Bot",
+    year: "2026",
+    type: "Bots",
+    icon: "bot",
+    desc: "A custom-engineered Discord bot powering the Savoir community. Streamlines onboarding, server moderation, support tickets, leveling, and interactive community events with sleek custom embeds.",
+    tech: ["Node.js", "Discord.js", "SQLite", "Slash Commands"],
+    prefix: "Slash Commands",
+    features: [
+      { icon: "users", title: "Smart Onboarding", detail: "Automated greetings, verification workflow, and instant role assignment" },
+      { icon: "shield", title: "Moderation Suite", detail: "Warn, mute, kick, ban workflows with audit logs and anti-spam protection" },
+      { icon: "ticket", title: "Support Ticket System", detail: "Private multi-category support channels for member inquiries and reports" },
+      { icon: "gamepad", title: "Community Engagement", detail: "Leveling progression, mini-games, and interactive server events" },
+      { icon: "megaphone", title: "Embed Announcements", detail: "Custom embed composer and scheduled community broadcasts" },
+    ],
+    accent: "from-[#9ea8c9] via-[#7c6d9c] to-[#3b3352]",
+  },
+  {
     title: "Cyza Bot",
     category: "Discord Automation",
     year: "2025",
-    desc: "A multi-functional, high-performance Discord automation bot engineered for server governance, advanced moderation, community interaction, and real-time system monitoring. Designed with modular architecture, custom embeds, role automation, and automated event triggers.",
+    type: "Bots",
+    icon: "bot",
+    desc: "A multi-functional, high-performance Discord automation bot engineered for server governance, advanced moderation, community interaction, and real-time system monitoring with modular architecture.",
     tech: ["Node.js", "Discord.js", "SQLite", "Automation", "REST API"],
     prefix: "c / Slash Commands",
     features: [
-      "🧭 System Diagnostics — Real-time server latency ping, uptime statistics, and system resource monitors",
-      "🪪 Member Identification — Dynamic custom community membership ID cards and automated role assignments",
-      "🛡️ Server Protection — Anti-spam heuristics, chat blacklists, auto-moderation filters, and audit logs",
-      "🎫 Support Ticket Portal — Multi-category ticket system for bug reports, staff inquiries, and partnerships",
-      "🕯️ Community Utilities — AFK auto-replies, scheduled reminders, Truth or Dare party games, and polls",
-      "🎉 Economy & Giveaways — Number guessing mini-games, automated raffle drawings, and reward counters",
-      "📚 Knowledge Base — Searchable Q&A FAQ commands for fast community onboarding and announcements",
-      "🔐 Admin Dashboard Controls — Role assignment panels, data backups, custom embeds, and webhook integrations"
+      { icon: "compass", title: "System Diagnostics", detail: "Real-time server latency ping, uptime statistics, and resource monitors" },
+      { icon: "id", title: "Member Identification", detail: "Dynamic community membership ID cards and automated role assignments" },
+      { icon: "shield", title: "Server Protection", detail: "Anti-spam heuristics, chat blacklists, auto-moderation filters, and audit logs" },
+      { icon: "ticket", title: "Support Ticket Portal", detail: "Multi-category ticket system for bug reports, staff inquiries, and partnerships" },
+      { icon: "sparkle", title: "Community Utilities", detail: "AFK auto-replies, scheduled reminders, Truth or Dare party games, and polls" },
+      { icon: "gift", title: "Economy & Giveaways", detail: "Number guessing mini-games, automated raffle drawings, and reward counters" },
+      { icon: "book", title: "Knowledge Base", detail: "Searchable Q&A FAQ commands for fast community onboarding" },
+      { icon: "wrench", title: "Admin Dashboard Controls", detail: "Role assignment panels, data backups, custom embeds, and webhooks" },
     ],
     image: "/project/botcyza.png",
     images: [
@@ -38,50 +123,69 @@ export const projects: Project[] = [
       "/project/botcyza-2.png",
       "/project/botcyza-3.png",
       "/project/botcyza-4.png",
-      "/project/botcyza-5.png"],
+      "/project/botcyza-5.png",
+    ],
     github: "https://github.com/cyizzievielle/mystralassistant-bot",
-    accent: "from-sky-300 via-pink-400 to-fuchsia-500",
+    accent: "from-[#b5c2d9] via-[#9c7ca5] to-[#4e3d5c]",
   },
   {
     title: "Relovie Bot",
     category: "Interactive Bot",
     year: "2026",
+    type: "Bots",
+    icon: "heart",
     desc: "An interactive Discord relationship simulator and virtual economy engine featuring couple leaderboards, virtual career paths, item gifting, and customized wedding ceremonies.",
-    tech: ["Node.js", "Discord.js", "JSON", "API"],
+    tech: ["Node.js", "Discord.js", "JSON", "REST API"],
     prefix: "r / Slash Commands",
     features: [
-      "💼 Virtual Economy — Choose careers, work shifts, earn daily salaries, and manage virtual wallet balances",
-      "🛒 Item Shop — Purchase virtual gifts, special role items, vanity badges, and engagement rings",
-      "💖 Relationship System — Interactive dating simulator, wedding proposals, and custom relationship cards",
-      "🎁 Social Leaderboards — Exchange gifts to gain love points and compete on server-wide couple leaderboards",
-      "📊 Daily Quests — Track partner milestones, relationship status anniversaries, and clear daily achievements"
+      { icon: "briefcase", title: "Virtual Economy", detail: "Choose careers, work shifts, earn daily salaries, and manage virtual wallets" },
+      { icon: "cart", title: "Item Shop", detail: "Purchase virtual gifts, special role items, vanity badges, and engagement rings" },
+      { icon: "heart", title: "Relationship System", detail: "Interactive dating simulator, wedding proposals, and custom couple cards" },
+      { icon: "gift", title: "Social Leaderboards", detail: "Exchange gifts to gain love points and climb server-wide rankings" },
+      { icon: "chart", title: "Daily Quests", detail: "Track partner milestones, anniversaries, and daily achievements" },
     ],
     image: "/project/relovie.png",
     images: ["/project/relovie.png"],
-    accent: "from-rose-300 via-pink-400 to-violet-500",
+    accent: "from-[#dfb7c2] via-[#b87b92] to-[#5d3d4e]",
   },
   {
     title: "SIMTA",
     category: "Academic Information System",
     year: "2026",
-    desc: "Sistem Informasi Manajemen Tugas Akhir for managing final project workflows, student data, submission progress, supervisor coordination, and structured academic documentation.",
+    type: "Systems",
+    icon: "layers",
+    desc: "Sistem Informasi Manajemen Tugas Akhir — a comprehensive academic portal for managing final project workflows, student data, submission progress, supervisor coordination, and structured documentation.",
     tech: ["PHP", "MySQL", "CodeIgniter 4", "Bootstrap"],
-    features: ["Student data management", "Final project tracking", "Supervisor workflow", "Document submission", "Admin dashboard"],
+    features: [
+      { icon: "users", title: "Student Data Management", detail: "Centralized student records and thesis proposal tracking" },
+      { icon: "chart", title: "Final Project Tracking", detail: "Milestone monitoring from title submission to final defense" },
+      { icon: "briefcase", title: "Supervisor Workflow", detail: "Structured advisor approval, guidance logs, and review queues" },
+      { icon: "book", title: "Document Submission", detail: "Organized thesis file uploads and verification history" },
+      { icon: "server", title: "Admin Dashboard", detail: "Full administrative oversight and reporting tools" },
+    ],
     image: "/project/simta.png",
-    github: "https://github.com/cyizzievielle/simta",
+    github: "https://github.com/cyizzievielle/simta-unsri",
     live: "https://project-simta.my.id",
-    accent: "from-cyan-300 via-pink-400 to-purple-500",
+    accent: "from-[#b2cfd4] via-[#7f9aa8] to-[#3c4f5e]",
   },
   {
     title: "Mystral Academy",
     category: "Community Website",
     year: "2026",
-    desc: "An interactive community website for Mystral Academy with a polished academy-themed interface, event archive, staff profiles, recruitment, rules, leaderboard, gallery, and member comments.",
+    type: "Websites",
+    icon: "globe",
+    desc: "An interactive community website for Mystral Academy featuring a polished academy-themed interface, event archive, staff profiles, recruitment portal, rules, leaderboard, gallery, and member comments.",
     tech: ["React", "TypeScript", "Tailwind", "Vite"],
-    features: ["Responsive landing page", "Event archive", "Staff profiles", "Recruitment section", "Community gallery"],
+    features: [
+      { icon: "globe", title: "Responsive Landing Page", detail: "Cohesive academy-themed UI across desktop and mobile" },
+      { icon: "book", title: "Event Archive", detail: "Documented history of community activities and highlights" },
+      { icon: "users", title: "Staff Profiles", detail: "Interactive showcase of academy moderators and organizers" },
+      { icon: "sparkle", title: "Recruitment Portal", detail: "Guided onboarding flow for prospective members and staff" },
+      { icon: "palette", title: "Community Gallery", detail: "Curated visual showcase and member comment wall" },
+    ],
     image: "/project/mystralweb.png",
     github: "https://github.com/cyizzievielle/mystralacademy-website",
     live: "https://mystralacademy.website/",
-    accent: "from-violet-300 via-pink-400 to-amber-300",
+    accent: "from-[#d4c4b5] via-[#a38b9d] to-[#4c3e52]",
   },
 ];

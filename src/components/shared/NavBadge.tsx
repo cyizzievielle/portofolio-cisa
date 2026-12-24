@@ -19,9 +19,8 @@ export function NavBadge({ label, iconOnly }: { label: string; iconOnly?: boolea
   const icon = iconMap[label] ?? <HiSparkles />;
   if (iconOnly) return <>{icon}</>;
   return (
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-rose-100 to-violet-100 text-lg text-rose-500 shadow-md">
+    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#b86b77]/10 text-base text-[#b86b77] dark:text-[#d99ba5]">
       {icon}
     </span>
   );
 }
-

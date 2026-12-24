@@ -11,7 +11,7 @@ export function SocialLogo({ name }: { name: string }) {
   };
 
   return (
-    <span className="grid h-10 w-10 place-items-center text-3xl text-rose-500">
+    <span className="grid h-9 w-9 place-items-center text-2xl text-[#b86b77] dark:text-[#d99ba5]">
       {logos[name] ?? <MdEmail />}
     </span>
   );

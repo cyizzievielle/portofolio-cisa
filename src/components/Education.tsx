@@ -5,28 +5,28 @@ import { HiAcademicCap, HiCpuChip } from "react-icons/hi2";
 
 const education = [
   {
-    school: "SMK Bukit Asam",
-    major: "Computer and Network Engineering (TKJ)",
-    period: "2020 – 2023",
-    icon: <HiCpuChip />,
-    desc: "Studied the fundamentals of computer networking, hardware, operating systems, troubleshooting, software installation, and basic concepts of information technology.",
+    school: "Universitas Sriwijaya",
+    major: "Manajemen Informatika (Fresh Graduate)",
+    period: "2023 — 2026",
+    icon: <HiAcademicCap />,
+    desc: "Focused on information systems, web development, database management, system analysis and design, and user-centered application development.",
   },
   {
-    school: "Universitas Sriwijaya",
-    major: "Manajemen Informatika",
-    period: "2023 – Now",
-    icon: <HiAcademicCap />,
-    desc: "Focused on information systems, web development, database management, system analysis and design, data management, and user-oriented application development.",
+    school: "SMK Bukit Asam",
+    major: "Computer and Network Engineering (TKJ)",
+    period: "2020 — 2023",
+    icon: <HiCpuChip />,
+    desc: "Studied computer networking fundamentals, hardware, operating systems, troubleshooting, and core information technology concepts.",
   },
 ];
 
 export function Education() {
   const { dark } = useTheme();
-  const muted = dark ? "text-rose-200/60" : "text-[#7a6188]";
+  const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
 
   return (
-    <section id="education" className="reveal mx-auto max-w-6xl px-5 py-16">
-      <SectionTitle label="Education" title="My Academic Journey" />
+    <section id="education" className="reveal mx-auto max-w-6xl px-5 py-20">
+      <SectionTitle index="02" label="Education" title="Academic" italicWord="Journey" />
       <div className="grid gap-6 md:grid-cols-2">
         {education.map((item, i) => (
           <Card
@@ -34,35 +34,35 @@ export function Education() {
             className="animate-card-in"
             style={{ animationDelay: `${i * 100}ms` }}
           >
-            <div className="relative flex h-full flex-col">
-              {/* Top Row: Icon & Period Badge */}
-              <div className="mb-5 flex items-center justify-between">
-                <div className={`grid h-11 w-11 place-items-center rounded-2xl border text-2xl transition-all duration-300 shadow-sm ${
-                  dark
-                    ? "border-violet-500/25 bg-violet-500/10 text-rose-300 group-hover:bg-gradient-to-br group-hover:from-rose-400 group-hover:to-violet-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(168,85,247,0.35)]"
-                    : "border-rose-200 bg-rose-50 text-rose-500 group-hover:bg-gradient-to-br group-hover:from-rose-400 group-hover:to-violet-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(244,63,94,0.25)]"
-                }`}>
+            <div className="flex h-full flex-col">
+              <div className="mb-6 flex items-center justify-between">
+                <div
+                  className={`grid h-11 w-11 place-items-center rounded-2xl border text-xl transition-all duration-300 ${
+                    dark
+                      ? "border-white/10 bg-white/[0.04] text-[#d99ba5] group-hover:bg-[#d99ba5] group-hover:text-[#0b090e]"
+                      : "border-[#1c171e]/10 bg-[#faf8f5] text-[#b86b77] group-hover:bg-[#1c171e] group-hover:text-white"
+                  }`}
+                >
                   {item.icon}
                 </div>
-                <span className="inline-flex rounded-full border border-violet-300/20 bg-gradient-to-r from-rose-400/10 to-violet-400/10 px-3 py-1 text-xs font-black text-rose-500">
+                <span
+                  className={`rounded-full border px-3 py-1 font-mono-meta text-[11px] ${
+                    dark
+                      ? "border-white/10 text-[#9e93a3]"
+                      : "border-[#1c171e]/10 text-[#6e6370]"
+                  }`}
+                >
                   {item.period}
                 </span>
               </div>
 
-              {/* School Name */}
-              <h3 className="text-xl font-extrabold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent">
+              <h3 className="font-serif-display text-2xl font-semibold tracking-tight">
                 {item.school}
               </h3>
-
-              {/* Major */}
-              <p className={`mt-1.5 text-sm font-bold ${
-                dark ? "text-rose-100/90" : "text-[#4a3558]"
-              }`}>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#b86b77] dark:text-[#d99ba5]">
                 {item.major}
               </p>
-
-              {/* Description */}
-              <p className={`mt-3 flex-1 text-sm leading-relaxed ${muted}`}>{item.desc}</p>
+              <p className={`mt-4 flex-1 text-sm leading-relaxed ${muted}`}>{item.desc}</p>
             </div>
           </Card>
         ))}

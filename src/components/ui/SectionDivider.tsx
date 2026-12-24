@@ -1,9 +1,16 @@
+import { useTheme } from "../../context/ThemeContext";
+
 export function SectionDivider() {
+  const { dark } = useTheme();
   return (
-    <div className="mx-auto my-14 flex items-center justify-center gap-3">
-      <div className="h-px w-12 bg-gradient-to-r from-transparent to-rose-300/50" />
-      <div className="h-2 w-2 rounded-full bg-gradient-to-br from-rose-400 to-violet-400 shadow-[0_0_12px_rgba(168,85,247,0.4)]" />
-      <div className="h-px w-12 bg-gradient-to-l from-transparent to-violet-300/50" />
+    <div className="mx-auto my-6 max-w-6xl px-5">
+      <div
+        className={`h-px w-full ${
+          dark
+            ? "bg-gradient-to-r from-transparent via-white/10 to-transparent"
+            : "bg-gradient-to-r from-transparent via-[#1c171e]/10 to-transparent"
+        }`}
+      />
     </div>
   );
 }

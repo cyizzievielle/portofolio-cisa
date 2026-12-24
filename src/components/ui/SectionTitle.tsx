@@ -1,13 +1,48 @@
-export function SectionTitle({ label, title }: { label: string; title: string }) {
+import { useTheme } from "../../context/ThemeContext";
+
+export function SectionTitle({
+  label,
+  title,
+  italicWord,
+  index,
+}: {
+  label: string;
+  title: string;
+  italicWord?: string;
+  index?: string;
+}) {
+  const { dark } = useTheme();
+
   return (
-    <div className="mb-12 text-center">
-      <span className="animate-badge-pop inline-flex rounded-full border border-violet-300/30 bg-gradient-to-r from-rose-100/60 to-violet-100/60 px-5 py-2 text-xs font-extrabold uppercase tracking-[0.3em] text-rose-500 shadow-[0_10px_35px_rgba(219,39,119,0.12)]">
-        {label}
-      </span>
-      <h2 className="mt-5 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
-        <span className="bg-gradient-to-r from-rose-400 via-pink-500 to-violet-500 bg-clip-text text-transparent">
-          {title}
+    <div className="mb-14 text-center">
+      <div className="mb-4 inline-flex items-center gap-2.5">
+        {index && (
+          <span className="font-mono-meta text-[11px] tracking-widest text-[#b86b77] dark:text-[#d99ba5]">
+            {index}
+          </span>
+        )}
+        <span className="h-px w-6 bg-[#b86b77]/40 dark:bg-[#d99ba5]/40" />
+        <span
+          className={`font-mono-meta text-[11px] font-medium uppercase tracking-[0.26em] ${
+            dark ? "text-[#d99ba5]" : "text-[#b86b77]"
+          }`}
+        >
+          {label}
         </span>
+        <span className="h-px w-6 bg-[#b86b77]/40 dark:bg-[#d99ba5]/40" />
+      </div>
+
+      <h2
+        className={`font-serif-display text-4xl font-medium tracking-tight leading-[1.1] sm:text-5xl lg:text-[54px] ${
+          dark ? "text-[#f5f0eb]" : "text-[#1c171e]"
+        }`}
+      >
+        {title}{" "}
+        {italicWord && (
+          <span className="italic font-normal text-[#b86b77] dark:text-[#d99ba5]">
+            {italicWord}
+          </span>
+        )}
       </h2>
     </div>
   );

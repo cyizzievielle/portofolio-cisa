@@ -3,25 +3,32 @@ import { useTheme } from "../context/ThemeContext";
 import { SectionTitle } from "./ui/SectionTitle";
 import { skillGroups } from "../data/skills";
 import { PhysicsSkills } from "./ui/PhysicsSkills";
+import { CustomIcon, GamepadIcon, LayersIcon } from "./ui/CustomIcons";
 
 export function Skills() {
   const { dark } = useTheme();
   const [showPhysics, setShowPhysics] = useState(false);
-  const softCard = dark
-    ? "border-violet-500/15 bg-violet-400/5 hover:border-violet-400/30 hover:bg-violet-400/10"
-    : "border-rose-200 bg-white hover:border-rose-300 hover:bg-rose-50/20";
+  const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
+
+  const pillClass = dark
+    ? "border-white/[0.08] bg-white/[0.03] hover:border-[#d99ba5]/35 hover:bg-white/[0.06]"
+    : "border-[#1c171e]/[0.08] bg-[#faf8f5]/80 hover:border-[#b86b77]/35 hover:bg-white";
 
   return (
-    <section id="skills" className="reveal mx-auto max-w-6xl px-5 py-16">
-      <SectionTitle label="Skills" title="Tools & Tech Stack" />
+    <section id="skills" className="reveal mx-auto max-w-6xl px-5 py-20">
+      <SectionTitle index="05" label="Capabilities" title="Tools &" italicWord="Tech Stack" />
 
-      {/* Toggle Physics Playground Button */}
-      <div className="flex justify-center mb-10">
+      <div className="mb-10 flex justify-center">
         <button
           onClick={() => setShowPhysics(!showPhysics)}
-          className="rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-violet-500 px-6 py-3 text-xs sm:text-sm font-black text-white shadow-[0_12px_30px_rgba(168,85,247,0.25)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center gap-2"
+          className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:scale-95 ${
+            dark
+              ? "border-white/15 bg-white/[0.04] text-[#f5f0eb] hover:border-[#d99ba5]/50 hover:text-[#d99ba5]"
+              : "border-[#1c171e]/15 bg-white text-[#1c171e] shadow-sm hover:border-[#b86b77]/50 hover:text-[#b86b77]"
+          }`}
         >
-          {showPhysics ? "📋 Show Standard List" : "🎮 Play with Tech Stack"}
+          {showPhysics ? <LayersIcon size={15} /> : <GamepadIcon size={15} />}
+          <span>{showPhysics ? "Switch to Editorial Grid" : "Interactive Physics Playground"}</span>
         </button>
       </div>
 
@@ -29,67 +36,70 @@ export function Skills() {
         <PhysicsSkills />
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">
-        {skillGroups.map((group, i) => (
-          <div
-            key={group.title}
-            className={`animate-card-in rounded-3xl border p-6 transition hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(168,85,247,0.18)] ${dark ? "border-violet-300/15 bg-violet-400/8" : "border-rose-200/50 bg-rose-50/60"
+          {skillGroups.map((group, i) => (
+            <div
+              key={group.title}
+              className={`animate-card-in rounded-[24px] border p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 ${
+                dark
+                  ? "border-white/[0.08] bg-[#15111b]/75 hover:border-[#d99ba5]/25"
+                  : "border-[#1c171e]/[0.08] bg-white/80 hover:border-[#b86b77]/25 shadow-[0_10px_35px_rgba(28,23,30,0.03)]"
               }`}
-            style={{ animationDelay: `${i * 80}ms` }}
-          >
-            {/* Category Header */}
-            <div className="mb-4 flex items-center gap-2">
-              <span className="text-xl">{group.emoji}</span>
-              <h3 className="text-lg font-bold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent">
-                {group.title}
-              </h3>
-            </div>
-
-            {/* Marquee Wrapper - Hidden overflow on mobile, normal on desktop */}
-            <div className="relative w-full overflow-hidden no-scrollbar">
-              <div className="flex gap-2.5 w-max animate-marquee sm:animate-none sm:w-auto sm:flex-wrap sm:overflow-x-visible">
-
-                {/* Original Items */}
-                {group.items.map((skill) => (
-                  <div
-                    key={`${skill.name}-orig`}
-                    className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(168,85,247,0.12)] shrink-0 ${softCard}`}
+              style={{ animationDelay: `${i * 80}ms` }}
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`grid h-9 w-9 place-items-center rounded-xl border ${
+                      dark
+                        ? "border-white/10 bg-white/[0.04] text-[#d99ba5]"
+                        : "border-[#1c171e]/10 bg-[#faf8f5] text-[#b86b77]"
+                    }`}
                   >
-                    <span className="shrink-0 text-lg" style={{ color: skill.color }}>
-                      {skill.icon}
-                    </span>
-                    <span
-                      className={`text-xs font-bold ${dark ? "text-rose-200/90" : "text-[#4a3558]"
-                        }`}
-                    >
-                      {skill.name}
-                    </span>
+                    <CustomIcon name={group.iconName} size={17} />
+                  </span>
+                  <div>
+                    <h3 className="font-serif-display text-xl font-semibold leading-tight">
+                      {group.title}
+                    </h3>
+                    <p className={`font-mono-meta text-[10px] uppercase tracking-widest ${muted}`}>
+                      {group.subtitle}
+                    </p>
                   </div>
-                ))}
+                </div>
+                <span className={`font-mono-meta text-[11px] ${muted}`}>
+                  {group.items.length}
+                </span>
+              </div>
 
-                {/* Duplicate Items for Seamless Mobile Loop (Hidden on Desktop) */}
-                {group.items.map((skill) => (
-                  <div
-                    key={`${skill.name}-dup`}
-                    className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(168,85,247,0.12)] shrink-0 sm:hidden ${softCard}`}
-                  >
-                    <span className="shrink-0 text-lg" style={{ color: skill.color }}>
-                      {skill.icon}
-                    </span>
-                    <span
-                      className={`text-xs font-bold ${dark ? "text-rose-200/90" : "text-[#4a3558]"
-                        }`}
+              <div className="relative w-full overflow-hidden no-scrollbar">
+                <div className="flex w-max gap-2 animate-marquee sm:w-auto sm:animate-none sm:flex-wrap">
+                  {group.items.map((skill) => (
+                    <div
+                      key={`${skill.name}-orig`}
+                      className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 transition-all duration-300 hover:-translate-y-0.5 ${pillClass}`}
                     >
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-
+                      <span className="shrink-0 text-sm" style={{ color: skill.color }}>
+                        {skill.icon}
+                      </span>
+                      <span className="text-xs font-medium">{skill.name}</span>
+                    </div>
+                  ))}
+                  {group.items.map((skill) => (
+                    <div
+                      key={`${skill.name}-dup`}
+                      className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 sm:hidden ${pillClass}`}
+                    >
+                      <span className="shrink-0 text-sm" style={{ color: skill.color }}>
+                        {skill.icon}
+                      </span>
+                      <span className="text-xs font-medium">{skill.name}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
       )}
     </section>
   );

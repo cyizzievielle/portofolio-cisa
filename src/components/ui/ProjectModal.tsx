@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
 import type { Project } from "../../data/projects";
+import { ArrowUpRightIcon, CustomIcon, ZoomIcon } from "./CustomIcons";
+import { FiX } from "react-icons/fi";
 
 type Props = {
   project: Project;
@@ -9,130 +11,174 @@ type Props = {
 
 export function ProjectModal({ project, onClose }: Props) {
   const { dark } = useTheme();
-  const softCard = dark ? "border-violet-300/15 bg-violet-400/8" : "border-rose-200/50 bg-rose-50/60";
+  const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
 
-  // Build image list (prefer images array if present, fallback to single image)
-  const imageList = project.images && project.images.length > 0
-    ? project.images
-    : project.image
-    ? [project.image]
-    : [];
+  const imageList =
+    project.images && project.images.length > 0
+      ? project.images
+      : project.image
+      ? [project.image]
+      : [];
 
   const [activeImage, setActiveImage] = useState<string | undefined>(imageList[0]);
-  const [isZoomed, setIsZoomed] = useState<boolean>(false);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (isZoomed) setIsZoomed(false);
+        else onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isZoomed, onClose]);
 
   return (
     <>
       <div
         onClick={onClose}
-        className="fixed inset-0 z-[9999] flex overflow-y-auto bg-black/80 p-3 sm:p-6 backdrop-blur-md"
+        className="fixed inset-0 z-[9999] flex overflow-y-auto bg-black/75 p-3 sm:p-6 backdrop-blur-md"
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`animate-modal-in relative my-auto mx-auto w-full max-w-4xl rounded-[32px] border p-5 shadow-[0_30px_90px_rgba(168,85,247,0.25)] sm:p-8 ${
-            dark ? "border-violet-300/10 bg-[#0d0714]" : "border-rose-200/50 bg-white"
+          className={`animate-modal-in relative my-auto mx-auto w-full max-w-4xl rounded-[28px] border p-5 sm:p-8 shadow-2xl ${
+            dark
+              ? "border-white/10 bg-[#120e17] text-[#f5f0eb]"
+              : "border-[#1c171e]/10 bg-[#faf8f5] text-[#1c171e]"
           }`}
         >
-          {/* Top Header Section */}
-          <div className="mb-5 flex items-start justify-between gap-4 pr-12">
+          {/* Header */}
+          <div className="mb-6 flex items-start justify-between gap-4 pr-12">
             <div>
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.25em] text-rose-500">
-                {project.category}
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.24em] text-[#b86b77] dark:text-[#d99ba5]">
+                {project.category} · {project.year}
               </span>
-              <h2 className="mt-1 text-2xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-rose-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">
+              <h2 className="mt-1 font-serif-display text-3xl sm:text-5xl font-medium tracking-tight">
                 {project.title}
               </h2>
             </div>
 
-            {/* Close Button */}
             <button
               onClick={onClose}
               aria-label="Close project detail"
-              className="absolute right-5 top-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-rose-300/25 bg-white/10 text-xl font-bold text-rose-500 shadow-md backdrop-blur transition-all duration-300 hover:rotate-90 hover:scale-105"
+              className={`absolute right-5 top-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:rotate-90 ${
+                dark
+                  ? "border-white/10 bg-white/[0.05] text-[#f5f0eb] hover:border-[#d99ba5]/40"
+                  : "border-[#1c171e]/10 bg-white text-[#1c171e] hover:border-[#b86b77]/40"
+              }`}
             >
-              ✕
+              <FiX className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Screenshot Preview Container (Uncropped Full Image View) */}
+          {/* Preview Banner */}
           <div
             onClick={() => activeImage && setIsZoomed(true)}
-            className="group relative overflow-hidden rounded-[24px] bg-[#07040d] border border-violet-500/20 shadow-inner w-full aspect-[16/9] max-h-[440px] flex items-center justify-center cursor-zoom-in"
+            className={`group relative flex aspect-[16/9] max-h-[420px] w-full items-center justify-center overflow-hidden rounded-[20px] border ${
+              activeImage ? "cursor-zoom-in bg-[#0b090e]" : `bg-gradient-to-br ${project.accent}`
+            } ${dark ? "border-white/10" : "border-[#1c171e]/10"}`}
           >
             {activeImage ? (
-              <img
-                src={activeImage}
-                alt={`${project.title} preview`}
-                className="h-full w-full object-contain p-1 transition-all duration-300 group-hover:scale-[1.01]"
-              />
+              <>
+                <img
+                  src={activeImage}
+                  alt={`${project.title} preview`}
+                  className="h-full w-full object-contain p-1 transition duration-500 group-hover:scale-[1.01]"
+                />
+                <div className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <ZoomIcon size={13} />
+                  <span>Enlarge screenshot</span>
+                </div>
+              </>
             ) : (
-              <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,.05),transparent_35%)]" />
+              <div className="flex flex-col items-center justify-center p-8 text-center text-white">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md animate-float">
+                  <CustomIcon name={project.icon} size={30} />
+                </div>
+                <p className="mt-4 font-serif-display text-3xl italic">{project.title}</p>
+                {project.live && (
+                  <p className="mt-1 font-mono-meta text-xs tracking-wider text-white/80">
+                    {project.live.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </p>
+                )}
+              </div>
             )}
-
-            <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-semibold text-rose-200 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity border border-white/10 pointer-events-none">
-              🔍 Click to enlarge screenshot
-            </div>
           </div>
 
-          {/* Interactive Screenshot Gallery Thumbnails */}
+          {/* Gallery Thumbnails */}
           {imageList.length > 1 && (
             <div className="mt-4">
-              <span className="text-[10px] font-black uppercase tracking-wider text-rose-500/80 mb-2 block">
-                Feature Screenshots Gallery ({imageList.length})
+              <span className="mb-2 block font-mono-meta text-[10px] uppercase tracking-[0.2em] text-[#b86b77] dark:text-[#d99ba5]">
+                Gallery ({imageList.length})
               </span>
-              <div className="flex items-center gap-3 overflow-x-auto pb-2">
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
                 {imageList.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveImage(img)}
-                    className={`group relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 bg-[#07040d] ${
+                    className={`relative h-16 w-28 shrink-0 overflow-hidden rounded-xl border transition-all ${
                       activeImage === img
-                        ? "border-rose-400 scale-105 shadow-md shadow-rose-500/30 ring-2 ring-rose-400/50 opacity-100"
-                        : "border-violet-500/15 opacity-60 hover:opacity-100 hover:border-violet-400/50"
+                        ? "border-[#b86b77] dark:border-[#d99ba5] opacity-100 ring-2 ring-[#b86b77]/30"
+                        : "border-white/10 opacity-55 hover:opacity-100"
                     }`}
                   >
-                    <img src={img} alt={`Screenshot ${idx + 1}`} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
-                    <span className="absolute bottom-1 right-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-bold text-white backdrop-blur">
-                      #{idx + 1}
-                    </span>
+                    <img src={img} alt={`Screenshot ${idx + 1}`} className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Content Section: Split Layout */}
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] items-start">
-            
-            {/* Left Column: Case Study Text Details */}
-            <div className="space-y-6">
+          {/* Split Body */}
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+            <div className="space-y-7">
               <div>
-                <h3 className={`text-xs font-black uppercase tracking-[0.2em] ${
-                  dark ? "text-rose-300/80" : "text-rose-500"
-                }`}>
-                  About the Project
+                <h3 className="font-mono-meta text-[11px] uppercase tracking-[0.22em] text-[#b86b77] dark:text-[#d99ba5]">
+                  Overview
                 </h3>
-                <p className={`mt-3 text-sm sm:text-base leading-relaxed sm:leading-loose ${
-                  dark ? "text-rose-100/85" : "text-[#4a3558]"
-                }`}>
+                <p className={`mt-3 text-sm sm:text-base leading-relaxed ${muted}`}>
                   {project.desc}
                 </p>
               </div>
 
-              {project.features && project.features.length > 0 && (
+              {project.features.length > 0 && (
                 <div>
-                  <h3 className={`text-xs font-black uppercase tracking-[0.2em] ${
-                    dark ? "text-rose-300/80" : "text-rose-500"
-                  }`}>
-                    Key Features & Capabilities
+                  <h3 className="font-mono-meta text-[11px] uppercase tracking-[0.22em] text-[#b86b77] dark:text-[#d99ba5]">
+                    Key Highlights
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {project.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm sm:text-base">
-                        <span className="mt-1.5 flex h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-rose-400 to-violet-500 shadow-[0_0_8px_rgba(236,72,153,0.5)]" />
-                        <span className={dark ? "text-rose-200/90" : "text-[#7a6188] font-medium"}>
-                          {feature}
+                      <li
+                        key={feature.title}
+                        className={`flex items-start gap-3.5 rounded-2xl border p-3.5 ${
+                          dark
+                            ? "border-white/[0.06] bg-white/[0.02]"
+                            : "border-[#1c171e]/[0.06] bg-white/75"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl border ${
+                            dark
+                              ? "border-white/10 bg-white/[0.04] text-[#d99ba5]"
+                              : "border-[#1c171e]/10 bg-[#faf8f5] text-[#b86b77]"
+                          }`}
+                        >
+                          <CustomIcon name={feature.icon} size={15} />
                         </span>
+                        <div>
+                          <p className="text-sm font-semibold">{feature.title}</p>
+                          {feature.detail && (
+                            <p className={`mt-0.5 text-xs leading-relaxed ${muted}`}>
+                              {feature.detail}
+                            </p>
+                          )}
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -140,34 +186,44 @@ export function ProjectModal({ project, onClose }: Props) {
               )}
             </div>
 
-            {/* Right Column: Case Study Metadata Sidebar */}
-            <div className={`rounded-3xl border p-5 sm:p-6 space-y-6 ${softCard}`}>
-              
-              {/* Category & Year & Bot Prefix */}
-              <div className="grid grid-cols-2 gap-4 border-b border-rose-200/20 dark:border-violet-500/10 pb-5">
+            {/* Sidebar */}
+            <aside
+              className={`space-y-6 rounded-[22px] border p-5 ${
+                dark
+                  ? "border-white/[0.08] bg-white/[0.03]"
+                  : "border-[#1c171e]/[0.08] bg-white"
+              }`}
+            >
+              <div
+                className={`grid grid-cols-2 gap-4 border-b pb-5 ${
+                  dark ? "border-white/[0.08]" : "border-[#1c171e]/[0.08]"
+                }`}
+              >
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-rose-500/80">
-                    Category
+                  <span className={`font-mono-meta text-[10px] uppercase tracking-wider ${muted}`}>
+                    Type
                   </span>
-                  <p className={`mt-1 text-xs sm:text-sm font-bold ${dark ? "text-rose-100" : "text-[#4a3558]"}`}>
-                    {project.category}
-                  </p>
+                  <p className="mt-1 text-xs font-semibold">{project.category}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-rose-500/80">
-                    Timeline
+                  <span className={`font-mono-meta text-[10px] uppercase tracking-wider ${muted}`}>
+                    Year
                   </span>
-                  <p className={`mt-1 text-xs sm:text-sm font-bold ${dark ? "text-rose-100" : "text-[#4a3558]"}`}>
-                    {project.year}
-                  </p>
+                  <p className="mt-1 text-xs font-semibold">{project.year}</p>
                 </div>
                 {project.prefix && (
-                  <div className="col-span-2 pt-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-rose-500/80">
-                      Bot Prefix / Trigger
+                  <div className="col-span-2 pt-1">
+                    <span className={`font-mono-meta text-[10px] uppercase tracking-wider ${muted}`}>
+                      Command Prefix
                     </span>
-                    <div className="mt-1.5 flex items-center gap-2">
-                      <span className="rounded-lg border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-xs font-mono font-bold text-violet-300 shadow-inner">
+                    <div className="mt-1.5">
+                      <span
+                        className={`inline-block rounded-lg border px-2.5 py-1 font-mono-meta text-xs ${
+                          dark
+                            ? "border-[#d99ba5]/25 bg-[#d99ba5]/10 text-[#d99ba5]"
+                            : "border-[#b86b77]/25 bg-[#b86b77]/10 text-[#b86b77]"
+                        }`}
+                      >
                         {project.prefix}
                       </span>
                     </div>
@@ -175,17 +231,22 @@ export function ProjectModal({ project, onClose }: Props) {
                 )}
               </div>
 
-              {/* Tech Stack */}
-              <div className="border-b border-rose-200/20 dark:border-violet-500/10 pb-5">
-                <span className="text-[10px] font-black uppercase tracking-wider text-rose-500/80">
-                  Tech Stack
+              <div
+                className={`border-b pb-5 ${
+                  dark ? "border-white/[0.08]" : "border-[#1c171e]/[0.08]"
+                }`}
+              >
+                <span className={`font-mono-meta text-[10px] uppercase tracking-wider ${muted}`}>
+                  Stack
                 </span>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className={`rounded-full border px-3 py-1 text-xs font-bold text-rose-500 ${
-                        dark ? "border-violet-300/10 bg-violet-400/5" : "border-rose-200 bg-white"
+                      className={`rounded-full border px-2.5 py-1 font-mono-meta text-[10px] ${
+                        dark
+                          ? "border-white/10 bg-white/[0.03] text-[#f5f0eb]"
+                          : "border-[#1c171e]/10 bg-[#faf8f5] text-[#1c171e]"
                       }`}
                     >
                       {tech}
@@ -194,17 +255,21 @@ export function ProjectModal({ project, onClose }: Props) {
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              {(project.github || project.live) && (
+              {(project.live || project.github) && (
                 <div className="flex flex-col gap-2.5">
                   {project.live && (
                     <a
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-violet-500 py-3 text-sm font-extrabold text-white shadow-[0_10px_25px_rgba(168,85,247,0.3)] transition hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
+                      className={`inline-flex items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold tracking-wide transition hover:-translate-y-0.5 ${
+                        dark
+                          ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[#d99ba5]"
+                          : "bg-[#1c171e] text-[#faf8f5] hover:bg-[#b86b77]"
+                      }`}
                     >
-                      Visit Live Project ✨
+                      <span>Visit Live Site</span>
+                      <ArrowUpRightIcon size={14} />
                     </a>
                   )}
                   {project.github && (
@@ -212,38 +277,39 @@ export function ProjectModal({ project, onClose }: Props) {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center justify-center gap-2 rounded-full border py-3 text-sm font-bold text-rose-500 transition hover:-translate-y-0.5 ${
-                        dark ? "border-rose-200/10 hover:bg-white/5" : "border-rose-300/50 hover:bg-rose-50"
-                      } active:scale-[0.98]`}
+                      className={`inline-flex items-center justify-center gap-2 rounded-full border py-3 text-xs font-semibold tracking-wide transition hover:-translate-y-0.5 ${
+                        dark
+                          ? "border-white/15 text-[#f5f0eb] hover:border-[#d99ba5]/40 hover:text-[#d99ba5]"
+                          : "border-[#1c171e]/15 text-[#1c171e] hover:border-[#b86b77]/40 hover:text-[#b86b77]"
+                      }`}
                     >
-                      Open GitHub Repo
+                      <span>Source on GitHub</span>
+                      <ArrowUpRightIcon size={14} />
                     </a>
                   )}
                 </div>
               )}
-
-            </div>
-
+            </aside>
           </div>
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Image Viewer */}
+      {/* Lightbox */}
       {isZoomed && activeImage && (
         <div
           onClick={() => setIsZoomed(false)}
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-4 backdrop-blur-lg cursor-zoom-out"
+          className="fixed inset-0 z-[10000] flex cursor-zoom-out items-center justify-center bg-black/90 p-4 backdrop-blur-lg"
         >
           <img
             src={activeImage}
-            alt="Full screenshot view"
-            className="max-h-[92vh] max-w-[95vw] object-contain rounded-2xl border border-white/20 shadow-2xl"
+            alt="Full screenshot"
+            className="max-h-[92vh] max-w-[95vw] rounded-2xl border border-white/15 object-contain shadow-2xl"
           />
           <button
             onClick={() => setIsZoomed(false)}
-            className="absolute top-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-2xl font-bold text-white backdrop-blur hover:bg-white/20"
+            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur hover:bg-white/20"
           >
-            ✕
+            <FiX className="h-5 w-5" />
           </button>
         </div>
       )}
