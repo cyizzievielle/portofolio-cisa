@@ -76,8 +76,8 @@ export const translations = {
           tags: ["Teamwork", "Event Planning", "Communication"],
         },
         {
-          title: "Kelurahan Tanjung Enim",
-          role: "Administration & Data • 2022",
+          title: "Kelurahan Pasar Tanjung Enim",
+          role: "Staff Intern • 2022",
           desc: "Supported administrative processes, document management, data entry, and information verification, ensuring data is organized, accurate, and easily accessible for public service needs.",
           tags: ["Data Entry", "Administration", "Data Management"],
         },
@@ -257,8 +257,8 @@ export const translations = {
           tags: ["Kerja Tim", "Manajemen Acara", "Komunikasi"],
         },
         {
-          title: "Kelurahan Tanjung Enim",
-          role: "Administrasi & Data • 2022",
+          title: "Kelurahan Pasar Tanjung Enim",
+          role: "Staf Magang • 2022",
           desc: "Mendukung proses administrasi, pengelolaan dokumen, entri data, dan verifikasi informasi agar data tersusun akurat dan mudah diakses untuk pelayanan publik.",
           tags: ["Entri Data", "Administrasi", "Manajemen Data"],
         },

@@ -161,6 +161,14 @@ export function ResumeModal({ open, onClose }: Props) {
                     <FiMail className="h-3.5 w-3.5 text-[#b86b77] dark:text-[#d99ba5]" />
                     cisalivia@gmail.com
                   </a>
+                  <a
+                    href="https://littlethingsbycisa.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono-meta text-[11px] accent-text hover:underline"
+                  >
+                    littlethingsbycisa.tech <ArrowUpRightIcon size={11} />
+                  </a>
                   <div className="flex items-center gap-3 pt-0.5">
                     <a
                       href="https://github.com/cyizzievielle"

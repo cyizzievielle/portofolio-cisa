@@ -12,8 +12,8 @@ export const experiences = [
     tags: ["Teamwork", "Event Planning", "Communication"],
   },
   {
-    title: "Kelurahan Tanjung Enim",
-    role: "Administration & Data • 2022",
+    title: "Kelurahan Pasar Tanjung Enim",
+    role: "Staff Intern • 2022",
     desc: "Supported administrative processes, document management, data entry, and information verification, ensuring data is organized, accurate, and easily accessible for public service needs.",
     tags: ["Data Entry", "Administration", "Data Management"],
   },
