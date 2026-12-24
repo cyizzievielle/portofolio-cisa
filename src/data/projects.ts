@@ -25,6 +25,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Antrean Layanan Online",
+    category: "Public Service Queue System",
+    year: "2026",
+    type: "Systems",
+    icon: "ticket",
+    desc: "A modern digital queue management web app for Mal Pelayanan Publik (MPP). Features 4 focused views (Citizen Ticket Booking, Fullscreen TV Display, Officer Console, and Analytics), live serving timers, Indonesian TTS voice announcements, QR e-tickets, and post-service satisfaction surveys.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Web Audio", "Web Speech API", "PWA"],
+    features: [
+      { icon: "ticket", title: "Digital E-Ticket & QR", detail: "Instant queue booking with priority lanes, deterministic SVG QR codes, and print-ready tickets" },
+      { icon: "megaphone", title: "TV Display & Voice Call", detail: "Dedicated waiting-room LED display with two-tone Web Audio chimes and Indonesian TTS announcements" },
+      { icon: "users", title: "Officer Control Console", detail: "Multi-counter call/recall/complete/skip controls, quick-call search, and live serving duration timers" },
+      { icon: "chart", title: "Live Analytics & IKM Survey", detail: "Real-time service distribution charts, animated KPIs, and post-service 5-star citizen satisfaction ratings" },
+      { icon: "sparkle", title: "Modular Zero-Build Architecture", detail: "Clean separation of design tokens, state store with localStorage persistence, and responsive light/dark themes" },
+    ],
+    github: "https://github.com/cyizzievielle/antrean-layanan-online",
+    live: "https://cyizzievielle.github.io/antrean-layanan-online/",
+    accent: "from-[#818cf8] via-[#4338ca] to-[#1e1b4b]",
+  },
+  {
     title: "Aiyselle Store",
     category: "E-Commerce Web App",
     year: "2026",
