@@ -86,7 +86,7 @@ export const projects: Project[] = [
     type: "Bots",
     icon: "bot",
     desc: "A custom-engineered Discord bot powering the Savoir community. Streamlines onboarding, server moderation, support tickets, leveling, and interactive community events with sleek custom embeds.",
-    tech: ["Node.js", "Discord.js", "SQLite", "Slash Commands"],
+    tech: ["Node.js", "Discord.js", "MongoDB", "Slash Commands"],
     prefix: "Slash Commands",
     features: [
       { icon: "users", title: "Smart Onboarding", detail: "Automated greetings, verification workflow, and instant role assignment" },
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     type: "Bots",
     icon: "bot",
     desc: "A multi-functional, high-performance Discord automation bot engineered for server governance, advanced moderation, community interaction, and real-time system monitoring with modular architecture.",
-    tech: ["Node.js", "Discord.js", "SQLite", "Automation", "REST API"],
+    tech: ["Node.js", "Discord.js", "MongoDB", "Automation", "REST API"],
     prefix: "c / Slash Commands",
     features: [
       { icon: "compass", title: "System Diagnostics", detail: "Real-time server latency ping, uptime statistics, and resource monitors" },

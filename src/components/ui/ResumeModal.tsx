@@ -16,8 +16,16 @@ type Props = {
 
 export function ResumeModal({ open, onClose }: Props) {
   const { dark } = useTheme();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
+  const pdfFile =
+    lang === "id"
+      ? "/CV-Cisa-Livia-Virnandyka-ID.pdf"
+      : "/CV-Cisa-Livia-Virnandyka.pdf";
+  const pdfName =
+    lang === "id"
+      ? "CV-Cisa-Livia-Virnandyka-ID.pdf"
+      : "CV-Cisa-Livia-Virnandyka.pdf";
 
   useEffect(() => {
     if (!open) return;
@@ -34,7 +42,7 @@ export function ResumeModal({ open, onClose }: Props) {
   }, [open, onClose]);
 
   const handleOpenPdf = () => {
-    window.open("/CV-Cisa-Livia-Virnandyka.pdf", "_blank", "noopener,noreferrer");
+    window.open(pdfFile, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -76,8 +84,8 @@ export function ResumeModal({ open, onClose }: Props) {
 
               <div className="flex items-center gap-2.5">
                 <a
-                  href="/CV-Cisa-Livia-Virnandyka.pdf"
-                  download="CV-Cisa-Livia-Virnandyka.pdf"
+                  href={pdfFile}
+                  download={pdfName}
                   className={`inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition hover:-translate-y-0.5 active:scale-95 ${
                     dark
                       ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[#d99ba5]"

@@ -18,7 +18,7 @@ export function Certificates() {
       <section id="certificates" className="reveal mx-auto max-w-6xl px-5 py-20">
         <SectionTitle index="07" label={t.certificates.label} title={t.certificates.title} italicWord={t.certificates.italic} />
 
-        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3.5 sm:gap-6">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-6">
           {certificates.map((cert, i) => (
             <MotionReveal key={cert.title} delay={i * 0.12}>
               <Tilt3DCard maxTilt={7}>
