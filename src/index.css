@@ -9,18 +9,82 @@
   --ink-muted: #6e6370;
   --accent: #b86b77;
   --accent-2: #8b6b8f;
+  --glow: rgba(184, 107, 119, 0.22);
   --border: rgba(28, 23, 30, 0.085);
 }
 
 .dark {
-  --bg: #0b090e;
-  --surface: rgba(21, 17, 27, 0.74);
-  --surface-strong: #15111b;
+  --bg: #08070c;
+  --surface: rgba(20, 17, 28, 0.72);
+  --surface-strong: #14111c;
   --ink: #f5f0eb;
   --ink-muted: #9e93a3;
   --accent: #d99ba5;
   --accent-2: #b8a0d4;
+  --glow: rgba(217, 155, 165, 0.28);
   --border: rgba(245, 240, 235, 0.09);
+}
+
+/* Curated Aesthetic Palettes */
+[data-palette="aurora"] {
+  --accent: #7c3aed;
+  --accent-2: #0ea5e9;
+  --glow: rgba(124, 58, 237, 0.26);
+}
+.dark[data-palette="aurora"] {
+  --accent: #a78bfa;
+  --accent-2: #38bdf8;
+  --glow: rgba(167, 139, 250, 0.34);
+}
+
+[data-palette="moonlight"] {
+  --accent: #4f7cac;
+  --accent-2: #8b7ec8;
+  --glow: rgba(79, 124, 172, 0.24);
+}
+.dark[data-palette="moonlight"] {
+  --accent: #93c5fd;
+  --accent-2: #c4b5fd;
+  --glow: rgba(147, 197, 253, 0.32);
+}
+
+[data-palette="matcha"] {
+  --accent: #3d8b74;
+  --accent-2: #b58457;
+  --glow: rgba(61, 139, 116, 0.24);
+}
+.dark[data-palette="matcha"] {
+  --accent: #6ee7b7;
+  --accent-2: #e6be9a;
+  --glow: rgba(110, 231, 183, 0.28);
+}
+
+/* Subtle architectural grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 150, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 150, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* Luminous glass bevel */
+.glass-luminous {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 20px 55px -15px rgba(0, 0, 0, 0.28);
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(120deg, var(--accent), #e7c9a9, var(--accent-2));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 html {
@@ -292,6 +356,15 @@ button, a {
 .no-scrollbar::-webkit-scrollbar { display: none !important; }
 .no-scrollbar { -ms-overflow-style: none !important; scrollbar-width: none !important; }
 
+@keyframes marqueeAlways {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+.animate-marquee-always {
+  animation: marqueeAlways 26s linear infinite;
+}
+
 @media (max-width: 639px) {
   .animate-marquee { animation: marquee 28s linear infinite; }
   .animate-marquee:hover { animation-play-state: paused; }
@@ -303,5 +376,32 @@ button, a {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Clean A4 PDF Print Styling for ResumeModal ─── */
+@media print {
+  header,
+  main,
+  footer,
+  canvas,
+  .noise-overlay,
+  .cursor-fairy,
+  .no-print {
+    display: none !important;
+  }
+  .resume-print-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .resume-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #1c171e !important;
+    max-width: 100% !important;
   }
 }

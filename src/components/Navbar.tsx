@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { FiSun, FiMoon, FiX, FiMenu, FiGithub, FiInstagram, FiLinkedin } from "react-icons/fi";
-import { useTheme } from "../context/ThemeContext";
+import { FiSun, FiMoon, FiX, FiMenu, FiGithub, FiInstagram, FiLinkedin, FiFileText } from "react-icons/fi";
+import { useTheme, PALETTES } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { navLinks } from "../data/navLinks";
 import { NavBadge } from "./shared/NavBadge";
 
-export function Navbar() {
-  const { dark, toggle } = useTheme();
+export function Navbar({ onOpenResume }: { onOpenResume?: () => void }) {
+  const { dark, toggle, palette, cyclePalette } = useTheme();
+  const activePalette = PALETTES.find((p) => p.id === palette) ?? PALETTES[0];
+  const { lang, toggleLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -104,7 +107,7 @@ export function Navbar() {
                       : `${muted} hover:text-[#b86b77] dark:hover:text-[#d99ba5]`
                   }`}
                 >
-                  {link}
+                  {t.nav[link as keyof typeof t.nav] ?? link}
                   {isActive && (
                     <span className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#b86b77] dark:bg-[#d99ba5]" />
                   )}
@@ -115,6 +118,58 @@ export function Navbar() {
 
           {/* Right Controls */}
           <div ref={navAreaRef} className="relative flex items-center gap-2">
+            {/* Language Switcher (ID / EN) */}
+            <button
+              onClick={toggleLang}
+              title="Switch language (ID / EN)"
+              className={`inline-flex h-9 items-center gap-1 rounded-full border px-2.5 font-mono-meta text-[11px] font-semibold tracking-wider transition-all duration-300 hover:-translate-y-0.5 ${
+                dark
+                  ? "border-white/10 bg-white/[0.04] text-[#f5f0eb] hover:border-[#d99ba5]/40"
+                  : "border-[#1c171e]/10 bg-white/80 text-[#1c171e] hover:border-[#b86b77]/40"
+              }`}
+            >
+              <span className={lang === "id" ? "text-[#b86b77] dark:text-[#d99ba5]" : "opacity-45"}>
+                ID
+              </span>
+              <span className="opacity-30">/</span>
+              <span className={lang === "en" ? "text-[#b86b77] dark:text-[#d99ba5]" : "opacity-45"}>
+                EN
+              </span>
+            </button>
+
+            {/* Quick Resume Button (Desktop) */}
+            {onOpenResume && (
+              <button
+                onClick={onOpenResume}
+                title={t.nav.resume}
+                className={`hidden sm:inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                  dark
+                    ? "border-[#d99ba5]/30 bg-[#d99ba5]/10 text-[#f5f0eb] hover:bg-[#d99ba5] hover:text-[#0b090e]"
+                    : "border-[#b86b77]/30 bg-[#b86b77]/10 text-[#1c171e] hover:bg-[#1c171e] hover:text-white"
+                }`}
+              >
+                <FiFileText className="h-3.5 w-3.5" />
+                <span>{t.nav.resume}</span>
+              </button>
+            )}
+
+            {/* Palette Switcher Orb */}
+            <button
+              onClick={cyclePalette}
+              title={`Theme Palette: ${activePalette.name} (click to switch)`}
+              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 active:scale-95 ${
+                dark
+                  ? "border-white/10 bg-white/[0.04] hover:border-white/25"
+                  : "border-[#1c171e]/10 bg-white/80 hover:border-[#1c171e]/25"
+              }`}
+            >
+              <span
+                className="h-4 w-4 rounded-full shadow-sm ring-2 ring-white/25 transition-transform duration-500"
+                style={{ background: activePalette.swatch }}
+              />
+              <span className="sr-only">Switch accent palette</span>
+            </button>
+
             <button
               onClick={toggle}
               title={dark ? "Switch to light mode" : "Switch to dark mode"}
@@ -184,7 +239,7 @@ export function Navbar() {
 
         <nav className="mt-4 flex-1 overflow-y-auto px-4 pb-4">
           <p className={`mb-2 px-3 font-mono-meta text-[10px] uppercase tracking-[0.22em] ${muted}`}>
-            Navigation
+            {t.nav.navigation}
           </p>
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => {
@@ -205,10 +260,28 @@ export function Navbar() {
                   <span className="text-base opacity-80">
                     <NavBadge label={link} iconOnly />
                   </span>
-                  <span>{link}</span>
+                  <span>{t.nav[link as keyof typeof t.nav] ?? link}</span>
                 </a>
               );
             })}
+
+            {onOpenResume && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onOpenResume();
+                }}
+                className={`mt-2 flex items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm font-semibold transition ${
+                  dark
+                    ? "border-[#d99ba5]/30 bg-[#d99ba5]/10 text-[#d99ba5]"
+                    : "border-[#b86b77]/30 bg-[#b86b77]/10 text-[#b86b77]"
+                }`}
+              >
+                <FiFileText className="h-4 w-4" />
+                <span>{t.nav.resume}</span>
+              </button>
+            )}
           </div>
         </nav>
 
@@ -236,6 +309,23 @@ export function Navbar() {
                 </a>
               ))}
             </div>
+            {/* Palette Switcher Orb */}
+            <button
+              onClick={cyclePalette}
+              title={`Theme Palette: ${activePalette.name} (click to switch)`}
+              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 active:scale-95 ${
+                dark
+                  ? "border-white/10 bg-white/[0.04] hover:border-white/25"
+                  : "border-[#1c171e]/10 bg-white/80 hover:border-[#1c171e]/25"
+              }`}
+            >
+              <span
+                className="h-4 w-4 rounded-full shadow-sm ring-2 ring-white/25 transition-transform duration-500"
+                style={{ background: activePalette.swatch }}
+              />
+              <span className="sr-only">Switch accent palette</span>
+            </button>
+
             <button
               onClick={toggle}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${

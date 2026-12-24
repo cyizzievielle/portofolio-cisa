@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { SectionTitle } from "./ui/SectionTitle";
-import { experiences } from "../data/experiences";
 
 export function Experience() {
   const { dark } = useTheme();
+  const { t } = useLanguage();
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -41,7 +42,7 @@ export function Experience() {
 
   return (
     <section id="experience" className="reveal mx-auto max-w-6xl px-5 py-20">
-      <SectionTitle index="03" label="Experience" title="Work &" italicWord="Organization" />
+      <SectionTitle index="03" label={t.experience.label} title={t.experience.title} italicWord={t.experience.italic} />
 
       <div ref={containerRef} className="relative mx-auto max-w-3xl">
         {/* Track */}
@@ -56,7 +57,7 @@ export function Experience() {
           style={{ height: `${lineHeight}%` }}
         />
 
-        {experiences.map((item, i) => {
+        {t.experience.items.map((item, i) => {
           const isActive = activeItems[i];
           return (
             <div key={item.title} className="timeline-item relative mb-8 last:mb-0 pl-12">
@@ -71,14 +72,14 @@ export function Experience() {
               />
 
               <div
-                className={`rounded-[24px] border p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 ${
+                className={`border-b pb-7 transition-colors duration-300 sm:rounded-[24px] sm:border sm:p-6 sm:backdrop-blur-xl ${
                   dark
                     ? isActive
-                      ? "border-[#d99ba5]/25 bg-[#15111b]/85"
-                      : "border-white/[0.08] bg-[#15111b]/60"
+                      ? "border-white/[0.1] sm:border-[#d99ba5]/25 sm:bg-[#15111b]/80"
+                      : "border-white/[0.07] sm:border-white/[0.08] sm:bg-[#15111b]/55"
                     : isActive
-                      ? "border-[#b86b77]/25 bg-white/90 shadow-[0_12px_36px_rgba(184,107,119,0.06)]"
-                      : "border-[#1c171e]/[0.08] bg-white/70"
+                      ? "border-[#1c171e]/[0.1] sm:border-[#b86b77]/25 sm:bg-white/90"
+                      : "border-[#1c171e]/[0.07] sm:border-[#1c171e]/[0.08] sm:bg-white/70"
                 }`}
               >
                 <span className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-[#b86b77] dark:text-[#d99ba5]">

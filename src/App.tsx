@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { LanguageProvider } from "./context/LanguageContext";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { useScrollSpy } from "./hooks/useScrollSpy";
 import { useCursorEffect } from "./hooks/useCursorEffect";
@@ -16,12 +18,22 @@ import { Hobbies } from "./components/Hobbies";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SectionDivider } from "./components/ui/SectionDivider";
+import { FairyCanvas } from "./components/ui/FairyCanvas";
+import { EditorialMarquee } from "./components/ui/EditorialMarquee";
+import { ScrollProgressBar } from "./components/ui/MotionPrimitives";
+import { ResumeModal } from "./components/ui/ResumeModal";
 import { FiArrowUp } from "react-icons/fi";
 
 function Portfolio() {
   const { dark } = useTheme();
   const [loading, setLoading] = useState(true);
   const [showTop, setShowTop] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  const { scrollY } = useScroll();
+  const auraY1 = useTransform(scrollY, [0, 2400], [0, -240]);
+  const auraY2 = useTransform(scrollY, [0, 2400], [0, 180]);
+  const auraY3 = useTransform(scrollY, [0, 2400], [0, -140]);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 650);
@@ -33,12 +45,7 @@ function Portfolio() {
   useCursorEffect();
 
   useEffect(() => {
-    const bar = document.getElementById("scrollProgress");
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar) bar.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
-      setShowTop(window.scrollY > 420);
-    };
+    const onScroll = () => setShowTop(window.scrollY > 420);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,55 +53,67 @@ function Portfolio() {
 
   return (
     <div
-      className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${
-        dark ? "bg-[#0b090e] text-[#f5f0eb]" : "bg-[#faf8f5] text-[#1c171e]"
-      }`}
+      className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${dark ? "bg-[#0b090e] text-[#f5f0eb]" : "bg-[#faf8f5] text-[#1c171e]"
+        }`}
     >
-      <div id="scrollProgress" />
+      <ScrollProgressBar />
       <div className="noise-overlay" aria-hidden="true" />
+      <FairyCanvas />
 
       {/* Minimalist Editorial Intro Loader */}
-      {loading && (
-        <div
-          className={`fixed inset-0 z-[9999] grid place-items-center transition-opacity duration-500 ${
-            dark ? "bg-[#0b090e]" : "bg-[#faf8f5]"
-          }`}
-        >
-          <div className="flex flex-col items-center gap-4">
-            <span className="font-serif-display text-4xl italic tracking-wide text-[#b86b77] dark:text-[#d99ba5] animate-fade-up">
-              Cisa.
-            </span>
-            <div className="h-[1px] w-24 overflow-hidden bg-[#b86b77]/20">
-              <div className="h-full w-1/2 bg-gradient-to-r from-[#b86b77] to-[#8b6b8f] animate-gradient-x" />
-            </div>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {loading && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
+            className={`fixed inset-0 z-[9999] grid place-items-center ${dark ? "bg-[#0b090e]" : "bg-[#faf8f5]"
+              }`}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45 }}
+              className="flex flex-col items-center gap-4"
+            >
+              <span className="font-serif-display text-4xl italic tracking-wide text-[#b86b77] dark:text-[#d99ba5]">
+                Cisa.
+              </span>
+              <div className="h-[1px] w-24 overflow-hidden bg-[#b86b77]/20">
+                <motion.div
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "100%" }}
+                  transition={{ duration: 0.85, repeat: Infinity, ease: "easeInOut" }}
+                  className="h-full w-1/2 bg-gradient-to-r from-[#b86b77] to-[#8b6b8f]"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Ambient Atmospheric Background */}
+      {/* Parallax Ambient Atmospheric Background */}
+      {/* Parallax Ambient Atmospheric Background + Architectural Grid */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div
-          className={`absolute -left-24 -top-24 h-[34rem] w-[34rem] rounded-full blur-[120px] animate-aura ${
-            dark ? "bg-[#b86b77]/12" : "bg-[#d99ba5]/18"
-          }`}
+        <div className="bg-architectural-grid absolute inset-0" />
+        <motion.div
+          style={{ y: auraY1, backgroundColor: "var(--glow)" }}
+          className="absolute -left-24 -top-24 h-[34rem] w-[34rem] rounded-full blur-[130px] animate-aura opacity-75"
         />
-        <div
-          className={`absolute -right-24 top-1/3 h-[30rem] w-[30rem] rounded-full blur-[120px] animate-aura [animation-delay:4s] ${
-            dark ? "bg-[#8b6b8f]/14" : "bg-[#c8b6d4]/22"
-          }`}
+        <motion.div
+          style={{ y: auraY2, backgroundColor: "var(--accent-2)" }}
+          className="absolute -right-24 top-1/3 h-[28rem] w-[28rem] rounded-full blur-[140px] animate-aura [animation-delay:4s] opacity-[0.14]"
         />
-        <div
-          className={`absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full blur-[110px] animate-aura [animation-delay:8s] ${
-            dark ? "bg-[#6b5b7b]/10" : "bg-[#e7d5c8]/25"
-          }`}
+        <motion.div
+          style={{ y: auraY3, backgroundColor: "var(--accent)" }}
+          className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full blur-[130px] animate-aura [animation-delay:8s] opacity-[0.12]"
         />
       </div>
 
-      <Navbar />
+      <Navbar onOpenResume={() => setResumeOpen(true)} />
 
-      <main>
-        <Hero />
-        <SectionDivider />
+      <main className="relative z-10">
+        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <EditorialMarquee />
         <About />
         <SectionDivider />
         <Education />
@@ -116,6 +135,8 @@ function Portfolio() {
 
       <Footer />
 
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+
       {/* Ethereal Fairy Custom Cursor */}
       <div id="cursorFairy" className="cursor-fairy" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
@@ -124,19 +145,22 @@ function Portfolio() {
       </div>
 
       {/* Back to top */}
-      <button
+      <motion.button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 left-6 z-50 grid h-11 w-11 place-items-center rounded-full border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 active:scale-95 ${
-          showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
-        } ${
-          dark
+        initial={false}
+        animate={{ opacity: showTop ? 1 : 0, y: showTop ? 0 : 18, scale: showTop ? 1 : 0.85 }}
+        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        whileHover={{ y: -3, scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+        className={`fixed bottom-6 left-6 z-50 grid h-11 w-11 place-items-center rounded-full border backdrop-blur-xl ${showTop ? "pointer-events-auto" : "pointer-events-none"
+          } ${dark
             ? "border-white/10 bg-[#15111b]/80 text-[#f5f0eb] hover:border-[#d99ba5]/50 hover:text-[#d99ba5]"
             : "border-[#1c171e]/10 bg-white/85 text-[#1c171e] shadow-sm hover:border-[#b86b77]/50 hover:text-[#b86b77]"
-        }`}
+          }`}
       >
         <FiArrowUp className="h-4 w-4" />
-      </button>
+      </motion.button>
     </div>
   );
 }
@@ -144,7 +168,9 @@ function Portfolio() {
 export default function App() {
   return (
     <ThemeProvider>
-      <Portfolio />
+      <LanguageProvider>
+        <Portfolio />
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

@@ -39,17 +39,18 @@ export function PhysicsSkills() {
     const rect = containerRef.current.getBoundingClientRect();
     setDimensions({ width: rect.width, height: rect.height });
 
+    const cols = Math.max(2, Math.floor((rect.width - 32) / 115));
     itemsRef.current = skillsList.map((skill, index) => {
-      const row = Math.floor(index / 5);
-      const col = index % 5;
+      const row = Math.floor(index / cols);
+      const col = index % cols;
       return {
         ...skill,
-        x: col * 110 + 36 + Math.random() * 20,
-        y: row * 48 + 30,
+        x: Math.min(rect.width - 120, Math.max(8, col * 105 + 12 + Math.random() * 14)),
+        y: row * 44 + 20,
         vx: (Math.random() - 0.5) * 4,
         vy: Math.random() * 2,
-        width: 118,
-        height: 36,
+        width: 112,
+        height: 34,
       };
     });
 

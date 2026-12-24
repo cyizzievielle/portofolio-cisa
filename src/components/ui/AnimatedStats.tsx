@@ -1,5 +1,6 @@
 import { useCountUp } from "../../hooks/useCountUp";
 import { useTheme } from "../../context/ThemeContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 type StatItem = {
   target: number;
@@ -33,14 +34,14 @@ function StatCounter({ target, suffix = "", label, duration = 1600 }: StatItem) 
   );
 }
 
-const stats: StatItem[] = [
-  { target: 20, suffix: "+", label: "Projects", duration: 1500 },
-  { target: 3, suffix: "+", label: "Years Coding", duration: 1200 },
-  { target: 3, suffix: "+", label: "Experiences", duration: 1350 },
-];
-
 export function AnimatedStats() {
   const { dark } = useTheme();
+  const { t } = useLanguage();
+  const stats: StatItem[] = [
+    { target: 20, suffix: "+", label: t.hero.stats.projects, duration: 1500 },
+    { target: 3, suffix: "+", label: t.hero.stats.years, duration: 1200 },
+    { target: 3, suffix: "+", label: t.hero.stats.experiences, duration: 1350 },
+  ];
   return (
     <div
       className={`mt-5 inline-flex flex-wrap items-center justify-center gap-6 border-t pt-4 lg:justify-start ${

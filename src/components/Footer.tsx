@@ -1,10 +1,12 @@
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { footerSocials } from "../data/socials";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaDiscord } from "react-icons/fa";
 import { HeartIcon } from "./ui/CustomIcons";
 
 export function Footer() {
   const { dark } = useTheme();
+  const { t } = useLanguage();
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
 
   const getIcon = (title: string) => {
@@ -36,23 +38,22 @@ export function Footer() {
             Cisa<span className="text-[#b86b77] dark:text-[#d99ba5]">.</span>
           </a>
           <p className={`max-w-sm text-sm leading-relaxed ${muted}`}>
-            Designing quiet, minimal interfaces and reliable full-stack systems &amp; Discord
-            automation.
+            {t.footer.bio}
           </p>
         </div>
 
         <div>
           <h4 className="mb-4 font-mono-meta text-[10px] uppercase tracking-[0.22em] text-[#b86b77] dark:text-[#d99ba5]">
-            Index
+            {t.footer.index}
           </h4>
           <div className="flex flex-col gap-2.5 text-sm">
-            {["About", "Skills", "Projects", "Contact"].map((link) => (
+            {(["About", "Skills", "Projects", "Contact"] as const).map((link) => (
               <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
                 className={`w-fit transition hover:text-[#b86b77] dark:hover:text-[#d99ba5] ${muted}`}
               >
-                {link}
+                {t.nav[link]}
               </a>
             ))}
           </div>
@@ -60,7 +61,7 @@ export function Footer() {
 
         <div>
           <h4 className="mb-4 font-mono-meta text-[10px] uppercase tracking-[0.22em] text-[#b86b77] dark:text-[#d99ba5]">
-            Elsewhere
+            {t.footer.elsewhere}
           </h4>
           <div className="flex flex-wrap gap-2.5">
             {footerSocials.map((link) => (
@@ -90,7 +91,7 @@ export function Footer() {
       >
         <span>© {new Date().getFullYear()} Cisa Livia Virnandyka</span>
         <span className="inline-flex items-center gap-1.5">
-          Crafted with <HeartIcon size={12} className="text-[#b86b77] dark:text-[#d99ba5]" /> using React &amp; Tailwind
+          {t.footer.crafted} <HeartIcon size={12} className="text-[#b86b77] dark:text-[#d99ba5]" /> {t.footer.using}
         </span>
       </div>
     </footer>

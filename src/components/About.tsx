@@ -1,58 +1,72 @@
 import { useTheme } from "../context/ThemeContext";
-
-const pillars = [
-  { num: "01", title: "Interface Craft", desc: "Minimalist layouts with intentional typography, calm palettes, and fluid motion." },
-  { num: "02", title: "System Thinking", desc: "Clean database modeling, structured workflows, and reliable full-stack architecture." },
-  { num: "03", title: "Automation", desc: "Custom Discord bots and serverless utilities that make communities feel alive." },
-];
+import { useLanguage } from "../context/LanguageContext";
+import { MotionReveal } from "./ui/MotionPrimitives";
 
 export function About() {
   const { dark } = useTheme();
+  const { t, lang } = useLanguage();
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
+  const line = dark ? "border-white/[0.09]" : "border-[#1c171e]/[0.09]";
+
+  const facts = [
+    [lang === "id" ? "Status" : "Status", "Fresh Graduate"],
+    [lang === "id" ? "Jurusan" : "Major", "Manajemen Informatika"],
+    [lang === "id" ? "Kampus" : "University", "Universitas Sriwijaya"],
+    [lang === "id" ? "Domisili" : "Location", "Palembang, ID"],
+  ];
 
   return (
-    <section id="about" className="reveal mx-auto max-w-6xl px-5 py-20">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-start">
-        <div>
-          <div className="mb-4 inline-flex items-center gap-2.5">
-            <span className="font-mono-meta text-[11px] text-[#b86b77] dark:text-[#d99ba5]">01</span>
-            <span className="h-px w-6 bg-[#b86b77]/40" />
-            <span className="font-mono-meta text-[11px] uppercase tracking-[0.26em] text-[#b86b77] dark:text-[#d99ba5]">
-              About
-            </span>
-          </div>
-          <h2 className="font-serif-display text-4xl sm:text-5xl font-medium leading-[1.1]">
-            A quiet obsession with{" "}
-            <span className="italic font-normal text-[#b86b77] dark:text-[#d99ba5]">
-              design &amp; systems
-            </span>
-            .
-          </h2>
-        </div>
-
-        <div className="space-y-8">
-          <p className={`text-base sm:text-lg leading-relaxed ${muted}`}>
-            I am passionate about web development, information systems, database design, and
-            automation. I enjoy crafting software end-to-end — from requirement planning and
-            database architecture to refined, intuitive interfaces that feel effortless to use.
+    <section id="about" className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+      {/* Open Editorial Magazine Layout — No heavy boxed cards */}
+      <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 items-start">
+        <MotionReveal>
+          <p className="font-mono-meta text-[11px] accent-text mb-3">
+            01 — {t.about.label}
           </p>
+          <h2 className="font-serif-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-tight">
+            {t.about.title}{" "}
+            <span className="italic font-normal accent-gradient-text animate-gradient-x">
+              {t.about.italic}
+            </span>
+          </h2>
+          <p className={`mt-5 text-sm sm:text-base leading-relaxed ${muted}`}>
+            {t.about.body}
+          </p>
+        </MotionReveal>
 
-          <div
-            className={`grid gap-6 border-t pt-8 sm:grid-cols-3 ${
-              dark ? "border-white/10" : "border-[#1c171e]/10"
-            }`}
+        {/* Clean Hairline Ledger */}
+        <MotionReveal delay={0.1} className={`border-t pt-2 ${line}`}>
+          {facts.map(([k, v]) => (
+            <div
+              key={k}
+              className={`flex items-center justify-between border-b py-3.5 text-xs sm:text-sm ${line}`}
+            >
+              <span className={muted}>{k}</span>
+              <span className="font-medium">{v}</span>
+            </div>
+          ))}
+        </MotionReveal>
+      </div>
+
+      {/* 3 Minimalist Typographic Columns with Top Hairlines */}
+      <div className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-8">
+        {t.about.pillars.map((p, idx) => (
+          <MotionReveal
+            key={p.num}
+            delay={0.08 * idx}
+            className={`border-t pt-5 ${line}`}
           >
-            {pillars.map((p) => (
-              <div key={p.num} className="group">
-                <span className="font-mono-meta text-[11px] text-[#b86b77] dark:text-[#d99ba5]">
-                  {p.num}
-                </span>
-                <h3 className="mt-2 text-sm font-semibold tracking-tight">{p.title}</h3>
-                <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+            <div className="flex items-baseline justify-between">
+              <h3 className="font-serif-display text-xl sm:text-2xl font-medium">
+                {p.title}
+              </h3>
+              <span className="font-mono-meta text-[11px] accent-text">{p.num}</span>
+            </div>
+            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${muted}`}>
+              {p.desc}
+            </p>
+          </MotionReveal>
+        ))}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { Card } from "./ui/Card";
 import { SectionTitle } from "./ui/SectionTitle";
 import { Toast } from "./ui/Toast";
@@ -9,6 +10,7 @@ import { ArrowUpRightIcon } from "./ui/CustomIcons";
 
 export function Contact() {
   const { dark } = useTheme();
+  const { t } = useLanguage();
   const [toast, setToast] = useState("");
   const [sending, setSending] = useState(false);
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
@@ -40,9 +42,9 @@ export function Contact() {
       });
       if (!response.ok) throw new Error("Message failed");
       form.reset();
-      showToast("Message sent successfully");
+      showToast(t.contact.sentOk);
     } catch {
-      showToast("Failed to send message");
+      showToast(t.contact.sentErr);
     } finally {
       setSending(false);
     }
@@ -51,63 +53,66 @@ export function Contact() {
   return (
     <>
       <section id="contact" className="reveal mx-auto max-w-6xl px-5 py-20">
-        <SectionTitle index="09" label="Contact" title="Let's" italicWord="Connect" />
+        <SectionTitle index="09" label={t.contact.label} title={t.contact.title} italicWord={t.contact.italic} />
 
-        <div className="mb-10 grid grid-cols-2 gap-3.5 lg:grid-cols-5">
+        {/* Compact 5-icon social dock on mobile, full cards on desktop */}
+        <div className="mb-8 grid grid-cols-5 gap-2 sm:mb-10 sm:gap-3.5">
           {contactLinks.map((item) => (
             <a
               key={item.title}
               href={item.href}
               target={item.title === "Email" ? undefined : "_blank"}
               rel={item.title === "Email" ? undefined : "noopener noreferrer"}
-              className={`group relative flex flex-col items-center rounded-[22px] border p-5 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${surface}`}
+              aria-label={item.title}
+              className={`group relative flex flex-col items-center justify-center rounded-2xl border p-3 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 sm:rounded-[22px] sm:p-5 ${surface}`}
             >
               <div
-                className={`mb-3 grid h-11 w-11 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${
+                className={`grid h-10 w-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 sm:mb-3 sm:h-11 sm:w-11 sm:border ${
                   dark
-                    ? "border-white/10 bg-white/[0.04]"
-                    : "border-[#1c171e]/10 bg-[#faf8f5]"
+                    ? "sm:border-white/10 sm:bg-white/[0.04]"
+                    : "sm:border-[#1c171e]/10 sm:bg-[#faf8f5]"
                 }`}
               >
                 <SocialLogo name={item.title} />
               </div>
-              <h3 className="text-sm font-semibold">{item.title}</h3>
-              <p className={`mt-1 max-w-full truncate text-xs ${muted}`}>{item.value}</p>
+              <h3 className="hidden text-sm font-semibold sm:block">{item.title}</h3>
+              <p className={`hidden mt-1 max-w-full truncate text-xs sm:block ${muted}`}>{item.value}</p>
             </a>
           ))}
 
           <button
             type="button"
+            aria-label="Copy Discord @2cyi"
             onClick={() => {
               navigator.clipboard.writeText("@2cyi");
-              showToast("Discord handle @2cyi copied");
+              showToast(t.contact.copied);
             }}
-            className={`group relative col-span-2 flex flex-col items-center rounded-[22px] border p-5 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 lg:col-span-1 ${surface}`}
+            className={`group relative flex flex-col items-center justify-center rounded-2xl border p-3 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 sm:rounded-[22px] sm:p-5 ${surface}`}
           >
             <div
-              className={`mb-3 grid h-11 w-11 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${
+              className={`grid h-10 w-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 sm:mb-3 sm:h-11 sm:w-11 sm:border ${
                 dark
-                  ? "border-white/10 bg-white/[0.04]"
-                  : "border-[#1c171e]/10 bg-[#faf8f5]"
+                  ? "sm:border-white/10 sm:bg-white/[0.04]"
+                  : "sm:border-[#1c171e]/10 sm:bg-[#faf8f5]"
               }`}
             >
               <SocialLogo name="Discord" />
             </div>
-            <h3 className="text-sm font-semibold">Discord</h3>
-            <p className={`mt-1 text-xs ${muted}`}>@2cyi · click to copy</p>
+            <h3 className="hidden text-sm font-semibold sm:block">Discord</h3>
+            <p className={`hidden mt-1 text-xs sm:block ${muted}`}>@2cyi · {t.contact.clickToCopy}</p>
           </button>
         </div>
 
         <Card className="mx-auto max-w-4xl p-6 sm:p-9">
           <div className="mb-7">
             <span className="font-mono-meta text-[11px] uppercase tracking-[0.22em] text-[#b86b77] dark:text-[#d99ba5]">
-              Direct Inquiry
+              {t.contact.directLabel}
             </span>
             <h3 className="mt-2 font-serif-display text-3xl font-medium">
-              Send a <span className="italic text-[#b86b77] dark:text-[#d99ba5]">note</span>
+              {t.contact.sendTitle} <span className="italic text-[#b86b77] dark:text-[#d99ba5]">{t.contact.sendItalic}</span>
             </h3>
             <p className={`mt-2 text-sm ${muted}`}>
-              Open for collaborations, website commissions, bot development, or a friendly hello.
+              {t.contact.sendDesc}
             </p>
           </div>
 
@@ -118,7 +123,7 @@ export function Contact() {
                 required
                 autoComplete="name"
                 className={`rounded-2xl border px-4 py-3.5 text-base sm:text-sm outline-none transition ${inputClass}`}
-                placeholder="Your Name"
+                placeholder={t.contact.namePlaceholder}
               />
               <input
                 name="email"
@@ -126,7 +131,7 @@ export function Contact() {
                 required
                 autoComplete="email"
                 className={`rounded-2xl border px-4 py-3.5 text-base sm:text-sm outline-none transition ${inputClass}`}
-                placeholder="Your Email"
+                placeholder={t.contact.emailPlaceholder}
               />
             </div>
             <input type="hidden" name="_subject" value="New message from Portfolio Cisa" />
@@ -134,7 +139,7 @@ export function Contact() {
               name="message"
               required
               className={`min-h-36 rounded-2xl border px-4 py-3.5 text-base sm:text-sm outline-none transition ${inputClass}`}
-              placeholder="Write your message..."
+              placeholder={t.contact.msgPlaceholder}
             />
             <button
               type="submit"
@@ -145,7 +150,7 @@ export function Contact() {
                   : "bg-[#1c171e] text-[#faf8f5] hover:bg-[#b86b77]"
               }`}
             >
-              <span>{sending ? "Sending..." : "Send Message"}</span>
+              <span>{sending ? t.contact.sending : t.contact.sendBtn}</span>
               {!sending && <ArrowUpRightIcon size={15} />}
             </button>
           </form>

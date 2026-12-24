@@ -1,17 +1,38 @@
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useTypingEffect } from "../hooks/useTypingEffect";
 import { LiveStatus } from "./ui/LiveStatus";
 import { useLanyard } from "../hooks/useLanyard";
 import { DISCORD_USER_ID } from "../data/socials";
 import { AnimatedStats } from "./ui/AnimatedStats";
 import { ArrowUpRightIcon, SparkleIcon } from "./ui/CustomIcons";
+import { Tilt3DCard } from "./ui/MotionPrimitives";
+import { FiFileText } from "react-icons/fi";
 
 const roles = ["Web Developer", "System Builder", "Bot Creator", "UI Craftsperson"];
 
-export function Hero() {
+export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
   const { dark } = useTheme();
+  const { t } = useLanguage();
   const typedRole = useTypingEffect(roles, 85, 45, 2200);
   const muted = dark ? "text-[#9e93a3]" : "text-[#6e6370]";
+
+  // Scroll-linked Parallax for Hero left & right columns
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const textY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -45]), {
+    stiffness: 120,
+    damping: 22,
+  });
+  const cardY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -90]), {
+    stiffness: 120,
+    damping: 22,
+  });
 
   const { data: lanyardData } = useLanyard(DISCORD_USER_ID);
   const status = lanyardData?.discord_status || "offline";
@@ -24,127 +45,208 @@ export function Hero() {
   }[status];
 
   const EditorialPortrait = (
-    <div
-      className={`relative mx-auto w-full max-w-[295px] rounded-[24px] border p-3.5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 ${dark
-          ? "border-white/[0.09] bg-[#15111b]/80 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
-          : "border-[#1c171e]/[0.09] bg-white/85 shadow-[0_24px_70px_rgba(28,23,30,0.06)]"
+    <div className="relative mx-auto w-full max-w-[295px] animate-float">
+      {/* Soft breathing aura behind portrait */}
+      <div
+        className={`pointer-events-none absolute -inset-3 -z-10 rounded-[32px] blur-2xl ${
+          dark
+            ? "bg-gradient-to-tr from-[#d99ba5]/22 via-[#b8a0d4]/15 to-transparent"
+            : "bg-gradient-to-tr from-[#b86b77]/22 via-[#c8b6e2]/20 to-transparent"
         }`}
-    >
-      {/* Top editorial bar */}
-      <div className="mb-2.5 flex items-center justify-between">
-        <span className={`font-mono-meta text-[9px] uppercase tracking-[0.2em] ${muted}`}>
-          Palembang, ID
-        </span>
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono-meta text-[9px] ${dark ? "border-white/10 text-[#d99ba5]" : "border-[#1c171e]/10 text-[#6e6370]"
-            }`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.color}`} />
-          {statusMeta.label}
-        </span>
-      </div>
-
-      {/* Portrait frame (1:1) */}
-      <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-[18px]">
-        <img
-          src="/profile.jpg"
-          alt="Cisa Livia Virnandyka"
-          className="h-full w-full object-cover object-[50%_58%] transition duration-700 hover:scale-105"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-        <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between text-white">
-          <div>
-            <p className="font-serif-display text-lg italic leading-tight">Cisa Livia</p>
-            <p className="font-mono-meta text-[9px] tracking-widest uppercase text-white/75">
-              Manajemen Informatika
-            </p>
-          </div>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15 backdrop-blur-md">
-            <SparkleIcon size={13} />
-          </span>
-        </div>
-      </div>
-
-      <LiveStatus
-        spotify={lanyardData?.spotify || null}
-        activities={lanyardData?.activities || []}
       />
+
+      <Tilt3DCard maxTilt={11}>
+        <div
+          className={`relative w-full rounded-[24px] border p-3.5 backdrop-blur-xl transition-colors duration-300 ${
+            dark
+              ? "border-white/[0.09] bg-[#15111b]/82 shadow-[0_30px_80px_rgba(0,0,0,0.45)] hover:border-[#d99ba5]/45"
+              : "border-[#1c171e]/[0.09] bg-white/85 shadow-[0_24px_70px_rgba(28,23,30,0.06)] hover:border-[#b86b77]/45"
+          }`}
+        >
+          {/* Top editorial bar */}
+          <div className="mb-2.5 flex items-center justify-between" style={{ transform: "translateZ(20px)" }}>
+            <span className={`font-mono-meta text-[9px] uppercase tracking-[0.2em] ${muted}`}>
+              Palembang, ID
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono-meta text-[9px] ${
+                dark ? "border-white/10 text-[#d99ba5]" : "border-[#1c171e]/10 text-[#6e6370]"
+              }`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.color}`} />
+              {statusMeta.label}
+            </span>
+          </div>
+
+          {/* Portrait frame (1:1) with 3D Z-depth pop */}
+          <div
+            className="relative mx-auto aspect-square w-full overflow-hidden rounded-[18px]"
+            style={{ transform: "translateZ(28px)" }}
+          >
+            <img
+              src="/profile.jpg"
+              alt="Cisa Livia Virnandyka"
+              className="h-full w-full object-cover object-[50%_58%] transition duration-700 hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between text-white">
+              <div>
+                <p className="font-serif-display text-lg italic leading-tight">Cisa Livia</p>
+                <p className="font-mono-meta text-[9px] tracking-widest uppercase text-white/75">
+                  Manajemen Informatika
+                </p>
+              </div>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15 backdrop-blur-md">
+                <SparkleIcon size={13} />
+              </span>
+            </div>
+          </div>
+
+          <div style={{ transform: "translateZ(18px)" }}>
+            <LiveStatus
+              spotify={lanyardData?.spotify || null}
+              activities={lanyardData?.activities || []}
+            />
+          </div>
+        </div>
+      </Tilt3DCard>
     </div>
   );
 
   return (
-    <section className="relative mx-auto grid min-h-[calc(100vh-1rem)] max-w-6xl items-center gap-8 px-5 pb-8 pt-20 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr]">
-      {/* Left Editorial Column */}
-      <div className="animate-fade-up text-center lg:text-left">
-        <div
-          className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 backdrop-blur-md ${dark
+    <section
+      ref={sectionRef}
+      className="relative mx-auto grid min-h-[calc(100vh-1rem)] max-w-6xl items-center gap-8 px-5 pb-8 pt-20 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr]"
+    >
+      {/* Left Editorial Column with Parallax & Staggered Framer Motion */}
+      <motion.div
+        style={{ y: textY }}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="text-center lg:text-left"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 backdrop-blur-md ${
+            dark
               ? "border-white/10 bg-white/[0.03] text-[#d99ba5]"
               : "border-[#1c171e]/10 bg-white/70 text-[#b86b77]"
-            }`}
+          }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#b86b77] dark:bg-[#d99ba5] animate-pulse" />
           <span className="font-mono-meta text-[10px] uppercase tracking-[0.22em]">
-            Available for creative projects
+            {t.hero.badge}
           </span>
-        </div>
+        </motion.div>
 
-        <h1 className="font-serif-display text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px] xl:text-[64px]">
-          Hi, I&apos;m{" "}
-          <span className="italic font-normal text-[#b86b77] dark:text-[#d99ba5]">
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="font-serif-display text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px] xl:text-[64px]"
+        >
+          {t.hero.greeting}{" "}
+          <span className="italic font-normal accent-gradient-text animate-gradient-x">
             Cisa Livia
           </span>{" "}
           Virnandyka.
-        </h1>
+        </motion.h1>
 
         {/* Typing subtitle */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base lg:justify-start">
-          <span className={muted}>I&apos;m a</span>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.28 }}
+          className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base lg:justify-start"
+        >
+          <span className={muted}>{t.hero.iam}</span>
           <span className="font-medium text-[#b86b77] dark:text-[#d99ba5]">
             {typedRole}
             <span className="animate-blink ml-0.5">|</span>
           </span>
-        </div>
+        </motion.div>
 
         {/* Mobile portrait */}
         <div className="my-6 lg:hidden">{EditorialPortrait}</div>
 
-        <p className={`mx-auto mt-3 max-w-lg text-sm leading-relaxed lg:mx-0 ${muted}`}>
-          Fresh graduate in Informatics Management (Manajemen Informatika) from Sriwijaya
-          University who loves turning ideas into minimalist websites, structured information
-          systems, and custom Discord automation bots.
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.34, duration: 0.65 }}
+          className={`mx-auto mt-3 max-w-lg text-sm leading-relaxed lg:mx-0 ${muted}`}
+        >
+          {t.hero.bio}
+        </motion.p>
 
-        {/* CTAs */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-          <a
+        {/* CTAs with spring hover */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.42, duration: 0.65 }}
+          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
+        >
+          <motion.a
             href="#projects"
-            className={`group inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] ${dark
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            className={`group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
+              dark
                 ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[#d99ba5]"
                 : "bg-[#1c171e] text-[#faf8f5] hover:bg-[#b86b77]"
-              }`}
+            }`}
           >
-            <span>Explore Works</span>
+            <span>{t.hero.explore}</span>
             <ArrowUpRightIcon
               size={14}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
-          </a>
-          <a
+          </motion.a>
+          {onOpenResume && (
+            <motion.button
+              type="button"
+              onClick={onOpenResume}
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
+                dark
+                  ? "border-[#d99ba5]/35 bg-[#d99ba5]/10 text-[#f5f0eb] hover:border-[#d99ba5] hover:text-[#d99ba5]"
+                  : "border-[#b86b77]/35 bg-[#b86b77]/10 text-[#1c171e] hover:border-[#b86b77] hover:text-[#b86b77]"
+              }`}
+            >
+              <FiFileText className="h-3.5 w-3.5" />
+              <span>{t.hero.resume}</span>
+            </motion.button>
+          )}
+          <motion.a
             href="#contact"
-            className={`inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-2 rounded-full border px-6 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] ${dark
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
+              dark
                 ? "border-white/15 bg-white/[0.03] text-[#f5f0eb] hover:border-[#d99ba5]/50 hover:text-[#d99ba5]"
                 : "border-[#1c171e]/15 bg-white/70 text-[#1c171e] hover:border-[#b86b77]/50 hover:text-[#b86b77]"
-              }`}
+            }`}
           >
-            Get in Touch
-          </a>
-        </div>
+            {t.hero.contact}
+          </motion.a>
+        </motion.div>
 
         <AnimatedStats />
-      </div>
+      </motion.div>
 
-      {/* Right Desktop Portrait */}
-      <div className="hidden lg:block animate-slide-in-right">{EditorialPortrait}</div>
+      {/* Right Desktop Portrait with deeper Parallax layer */}
+      <motion.div
+        style={{ y: cardY }}
+        initial={{ opacity: 0, x: 28, scale: 0.96 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden lg:block"
+      >
+        {EditorialPortrait}
+      </motion.div>
     </section>
   );
 }
