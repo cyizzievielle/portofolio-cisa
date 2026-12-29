@@ -46,12 +46,19 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
 
   const EditorialPortrait = (
     <div className="relative mx-auto w-full max-w-[295px] animate-float">
-      {/* Soft breathing aura behind portrait */}
+      {/* Organic liquid-morphing aura behind portrait */}
       <div
-        className={`pointer-events-none absolute -inset-3 -z-10 rounded-[32px] blur-2xl ${
+        className={`pointer-events-none absolute -inset-4 -z-10 blur-2xl animate-morph ${
           dark
-            ? "bg-gradient-to-tr from-[#d99ba5]/22 via-[#b8a0d4]/15 to-transparent"
-            : "bg-gradient-to-tr from-[#b86b77]/22 via-[#c8b6e2]/20 to-transparent"
+            ? "bg-gradient-to-tr from-[#d99ba5]/28 via-[#b8a0d4]/20 to-transparent"
+            : "bg-gradient-to-tr from-[#b86b77]/26 via-[#c8b6e2]/22 to-transparent"
+        }`}
+      />
+      {/* Delicate morphing outline ring */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -inset-2 -z-10 border animate-morph [animation-delay:-4s] ${
+          dark ? "border-[#d99ba5]/20" : "border-[#b86b77]/20"
         }`}
       />
 
@@ -78,9 +85,9 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
             </span>
           </div>
 
-          {/* Portrait frame (1:1) with 3D Z-depth pop */}
+          {/* Portrait frame (1:1) with subtle organic morph on hover */}
           <div
-            className="relative mx-auto aspect-square w-full overflow-hidden rounded-[18px]"
+            className="relative mx-auto aspect-square w-full overflow-hidden rounded-[20px] transition-[border-radius] duration-700 ease-out hover:rounded-[34px_18px_34px_18px]"
             style={{ transform: "translateZ(28px)" }}
           >
             <img

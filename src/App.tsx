@@ -97,15 +97,15 @@ function Portfolio() {
         <div className="bg-architectural-grid absolute inset-0" />
         <motion.div
           style={{ y: auraY1, backgroundColor: "var(--glow)" }}
-          className="absolute -left-24 -top-24 h-[34rem] w-[34rem] rounded-full blur-[130px] animate-aura opacity-75"
+          className="absolute -left-24 -top-24 h-[34rem] w-[34rem] blur-[125px] animate-aura opacity-80"
         />
         <motion.div
           style={{ y: auraY2, backgroundColor: "var(--accent-2)" }}
-          className="absolute -right-24 top-1/3 h-[28rem] w-[28rem] rounded-full blur-[140px] animate-aura [animation-delay:4s] opacity-[0.14]"
+          className="absolute -right-24 top-1/3 h-[28rem] w-[28rem] blur-[135px] animate-aura [animation-delay:4s] opacity-[0.16]"
         />
         <motion.div
           style={{ y: auraY3, backgroundColor: "var(--accent)" }}
-          className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full blur-[130px] animate-aura [animation-delay:8s] opacity-[0.12]"
+          className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] blur-[125px] animate-aura [animation-delay:8s] opacity-[0.14]"
         />
       </div>
 
