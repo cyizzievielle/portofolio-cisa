@@ -341,8 +341,9 @@ export const projects: Project[] = [
       { icon: "cart", title: "DuitNow QR & Delivery Proofs", detail: "Streamlined DuitNow QR checkout with Robux delivery proof gallery" },
       { icon: "database", title: "Cloudflare D1 Backend", detail: "Serverless order management, buyer history, and store configuration" },
     ],
-    image: "/project/moy-store.jpg",
-    images: ["/project/moy-store.jpg"],
+    image: "/project/moy-store.png",
+    images: ["/project/moy-store.png", "/project/moy-store.jpg"],
+    live: "https://moystore.netlify.app/",
     accent: "from-[#fbcfe8] via-[#ec4899] to-[#831843]",
   },
   {

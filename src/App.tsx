@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import { useScrollReveal } from "./hooks/useScrollReveal";
@@ -22,6 +22,7 @@ import { FairyCanvas } from "./components/ui/FairyCanvas";
 import { EditorialMarquee } from "./components/ui/EditorialMarquee";
 import { ScrollProgressBar } from "./components/ui/MotionPrimitives";
 import { ResumeModal } from "./components/ui/ResumeModal";
+import { IntroLoader } from "./components/ui/IntroLoader";
 import { FiArrowUp } from "react-icons/fi";
 
 function Portfolio() {
@@ -36,7 +37,7 @@ function Portfolio() {
   const auraY3 = useTransform(scrollY, [0, 2400], [0, -140]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 650);
+    const timer = setTimeout(() => setLoading(false), 1400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -60,36 +61,8 @@ function Portfolio() {
       <div className="noise-overlay" aria-hidden="true" />
       <FairyCanvas />
 
-      {/* Minimalist Editorial Intro Loader */}
-      <AnimatePresence>
-        {loading && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
-            className={`fixed inset-0 z-[9999] grid place-items-center ${dark ? "bg-[#0b090e]" : "bg-[#faf8f5]"
-              }`}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45 }}
-              className="flex flex-col items-center gap-4"
-            >
-              <span className="font-serif-display text-4xl italic tracking-wide text-[#b86b77] dark:text-[#d99ba5]">
-                Cisa.
-              </span>
-              <div className="h-[1px] w-24 overflow-hidden bg-[#b86b77]/20">
-                <motion.div
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "100%" }}
-                  transition={{ duration: 0.85, repeat: Infinity, ease: "easeInOut" }}
-                  className="h-full w-1/2 bg-gradient-to-r from-[#b86b77] to-[#8b6b8f]"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Editorial Fairy Intro Loader */}
+      <IntroLoader loading={loading} />
 
       {/* Parallax Ambient Atmospheric Background */}
       {/* Parallax Ambient Atmospheric Background + Architectural Grid */}
