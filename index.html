@@ -31,9 +31,76 @@
     <meta name="twitter:image" content="https://littlethingsbycisa.tech/og-preview.png" />
 
     <title>Cisa Livia Virnandyka — Web Developer &amp; System Builder</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("cisa-theme");
+          var p = localStorage.getItem("cisa-palette") || "rose";
+          if (t !== "light") document.documentElement.classList.add("dark");
+          document.documentElement.setAttribute("data-palette", p);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <style>
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background-color: #faf8f5;
+        color: #18141c;
+      }
+      html.dark, html.dark body {
+        background-color: #08070c;
+        color: #f6f2ef;
+      }
+      #pre-boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      #pre-boot .mark {
+        font-size: 2rem;
+        font-style: italic;
+        letter-spacing: -0.02em;
+      }
+      #pre-boot .mark span {
+        color: #d99ba5;
+      }
+      #pre-boot .bar {
+        width: 140px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(217, 155, 165, 0.2);
+        overflow: hidden;
+        position: relative;
+      }
+      #pre-boot .bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, #d99ba5, transparent);
+        animation: preboot-slide 1.1s ease-in-out infinite;
+      }
+      @keyframes preboot-slide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(260%); }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="pre-boot" aria-label="Loading portfolio">
+        <div class="mark">Cisa<span>.</span></div>
+        <div class="bar"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
