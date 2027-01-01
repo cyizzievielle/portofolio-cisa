@@ -46,22 +46,6 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
 
   const EditorialPortrait = (
     <div className="relative mx-auto w-full max-w-[295px] animate-float">
-      {/* Organic liquid-morphing aura behind portrait */}
-      <div
-        className={`pointer-events-none absolute -inset-4 -z-10 blur-2xl animate-morph ${
-          dark
-            ? "bg-gradient-to-tr from-[#d99ba5]/28 via-[#b8a0d4]/20 to-transparent"
-            : "bg-gradient-to-tr from-[#b86b77]/26 via-[#c8b6e2]/22 to-transparent"
-        }`}
-      />
-      {/* Delicate morphing outline ring */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-2 -z-10 border animate-morph [animation-delay:-4s] ${
-          dark ? "border-[#d99ba5]/20" : "border-[#b86b77]/20"
-        }`}
-      />
-
       <Tilt3DCard maxTilt={11}>
         <div
           className={`relative w-full rounded-[24px] border p-3.5 backdrop-blur-xl transition-colors duration-300 ${

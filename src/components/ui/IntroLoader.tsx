@@ -17,7 +17,7 @@ export function IntroLoader({ loading }: { loading: boolean }) {
     }
 
     const start = performance.now();
-    const duration = 1250;
+    const duration = 650;
     let rafId = 0;
 
     const tick = (now: number) => {
@@ -46,20 +46,20 @@ export function IntroLoader({ loading }: { loading: boolean }) {
       {loading && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 1, transition: { duration: 0.72 } }}
+          exit={{ opacity: 1, transition: { duration: 0.45 } }}
           className="fixed inset-0 z-[9999] overflow-hidden select-none"
         >
           {/* Split Curtain Top & Bottom Panels */}
           <motion.div
             initial={{ y: 0 }}
-            exit={{ y: "-100%", transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] } }}
+            exit={{ y: "-100%", transition: { duration: 0.42, ease: [0.76, 0, 0.24, 1] } }}
             className={`absolute inset-x-0 top-0 h-1/2 border-b ${panelBg} ${
               dark ? "border-white/[0.08]" : "border-[#1c171e]/[0.08]"
             }`}
           />
           <motion.div
             initial={{ y: 0 }}
-            exit={{ y: "100%", transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] } }}
+            exit={{ y: "100%", transition: { duration: 0.42, ease: [0.76, 0, 0.24, 1] } }}
             className={`absolute inset-x-0 bottom-0 h-1/2 border-t ${panelBg} ${
               dark ? "border-white/[0.08]" : "border-[#1c171e]/[0.08]"
             }`}

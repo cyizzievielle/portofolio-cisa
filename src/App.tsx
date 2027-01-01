@@ -37,7 +37,7 @@ function Portfolio() {
   const auraY3 = useTransform(scrollY, [0, 2400], [0, -140]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1400);
+    const timer = setTimeout(() => setLoading(false), 750);
     return () => clearTimeout(timer);
   }, []);
 
