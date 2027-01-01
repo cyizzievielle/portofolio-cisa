@@ -21,7 +21,7 @@ export function IntroLoader({ loading }: { loading: boolean }) {
     let rafId = 0;
 
     const tick = (now: number) => {
-      const elapsed = Math.min(1, (now - start) / duration);
+      const elapsed = Math.max(0, Math.min(1, (now - start) / duration));
       const eased = 1 - Math.pow(1 - elapsed, 3);
       setProgress(Math.round(eased * 100));
       if (elapsed < 1) rafId = requestAnimationFrame(tick);
