@@ -42,9 +42,7 @@ export function Services() {
                     <span
                       className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-300 ${
                         isOpen
-                          ? dark
-                            ? "border-[#d99ba5]/40 bg-[#d99ba5]/15 text-[#d99ba5]"
-                            : "border-[#b86b77]/40 bg-[#b86b77]/15 text-[#b86b77]"
+                          ? "border-[var(--accent)]/45 bg-[var(--accent)]/15 accent-text"
                           : dark
                             ? "border-white/10 bg-white/[0.03] text-[#9e93a3]"
                             : "border-[#1c171e]/10 bg-white text-[#6e6370]"
@@ -52,7 +50,7 @@ export function Services() {
                     >
                       <CustomIcon name={item.icon} size={18} />
                     </span>
-                    <h3 className="font-serif-display text-2xl sm:text-3xl font-medium tracking-tight">
+                    <h3 className="font-creative text-xl sm:text-2xl font-bold tracking-tight">
                       {item.title}
                     </h3>
                   </div>

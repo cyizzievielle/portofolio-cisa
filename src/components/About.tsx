@@ -23,9 +23,9 @@ export function About() {
           <p className="font-mono-meta text-[11px] accent-text mb-3">
             01 — {t.about.label}
           </p>
-          <h2 className="font-serif-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-tight">
+          <h2 className="font-creative text-3xl sm:text-5xl font-bold leading-[1.06] tracking-[-0.03em]">
             {t.about.title}{" "}
-            <span className="italic font-normal accent-gradient-text animate-gradient-x">
+            <span className="font-serif-display italic font-medium tracking-normal accent-gradient-text animate-gradient-x">
               {t.about.italic}
             </span>
           </h2>
@@ -48,21 +48,25 @@ export function About() {
         </MotionReveal>
       </div>
 
-      {/* 3 Minimalist Typographic Columns with Top Hairlines */}
-      <div className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-8">
+      {/* 3 Creative Bento Pillars */}
+      <div className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
         {t.about.pillars.map((p, idx) => (
           <MotionReveal
             key={p.num}
             delay={0.08 * idx}
-            className={`border-t pt-5 ${line}`}
+            className={`creative-card group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
+              dark
+                ? "border-white/[0.09] bg-[#13101a]/75 hover:border-[var(--accent)]/45"
+                : "border-[#1c171e]/[0.09] bg-white/80 hover:border-[var(--accent)]/45"
+            }`}
           >
             <div className="flex items-baseline justify-between">
-              <h3 className="font-serif-display text-xl sm:text-2xl font-medium">
+              <h3 className="font-creative text-lg sm:text-xl font-bold tracking-tight">
                 {p.title}
               </h3>
               <span className="font-mono-meta text-[11px] accent-text">{p.num}</span>
             </div>
-            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${muted}`}>
+            <p className={`mt-2.5 text-xs sm:text-sm leading-relaxed ${muted}`}>
               {p.desc}
             </p>
           </MotionReveal>

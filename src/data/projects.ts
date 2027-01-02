@@ -67,7 +67,7 @@ export const projects: Project[] = [
       "/project/aiyselle-3.jpg",
     ],
     github: "https://github.com/cyizzievielle/aiyselle-store",
-    live: "https://aiyselle-store.vercel.app",
+    live: "https://aiyselle.my.id",
     accent: "from-[#d8b4a0] via-[#b86b77] to-[#6d4c6b]",
   },
   {

@@ -39,14 +39,14 @@ function ProjectCard({
     >
       <Tilt3DCard maxTilt={8} onClick={onOpen}>
         <article
-          className={`group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border p-4 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ${
+          className={`creative-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border p-4 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ${
             dark
-              ? "border-white/[0.08] bg-[#15111b]/82 hover:border-[#d99ba5]/40 hover:shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
-              : "border-[#1c171e]/[0.08] bg-white/85 shadow-[0_12px_36px_rgba(28,23,30,0.04)] hover:border-[#b86b77]/40 hover:shadow-[0_24px_60px_rgba(184,107,119,0.12)]"
+              ? "border-white/[0.09] bg-[#13101a]/86 hover:border-[var(--accent)]/45 hover:shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+              : "border-[#1c171e]/[0.09] bg-white/88 shadow-[0_12px_36px_rgba(28,23,30,0.04)] hover:border-[var(--accent)]/45 hover:shadow-[0_24px_60px_var(--glow)]"
           }`}
         >
           {/* Cursor spotlight */}
-          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),rgba(217,155,165,0.16),transparent_48%)]" />
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),var(--glow),transparent_50%)]" />
 
           <div>
             {/* 3D elevated cover preview */}
@@ -169,8 +169,8 @@ function ProjectCard({
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[11px] font-semibold transition hover:-translate-y-0.5 ${
                     dark
-                      ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[#d99ba5]"
-                      : "bg-[#1c171e] text-[#faf8f5] hover:bg-[#b86b77]"
+                      ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[var(--accent)]"
+                      : "bg-[#1c171e] text-[#faf8f5] hover:bg-[var(--accent)]"
                   }`}
                 >
                   <span>{visitLabel}</span>

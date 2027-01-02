@@ -142,11 +142,14 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
           transition={{ duration: 0.55, delay: 0.1 }}
           className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 backdrop-blur-md ${
             dark
-              ? "border-white/10 bg-white/[0.03] text-[#d99ba5]"
-              : "border-[#1c171e]/10 bg-white/70 text-[#b86b77]"
+              ? "border-white/10 bg-white/[0.03] accent-text"
+              : "border-[#1c171e]/10 bg-white/75 accent-text"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#b86b77] dark:bg-[#d99ba5] animate-pulse" />
+          <span
+            className="h-1.5 w-1.5 rounded-full animate-pulse"
+            style={{ backgroundColor: "var(--accent)" }}
+          />
           <span className="font-mono-meta text-[10px] uppercase tracking-[0.22em]">
             {t.hero.badge}
           </span>
@@ -173,7 +176,7 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
           className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base lg:justify-start"
         >
           <span className={muted}>{t.hero.iam}</span>
-          <span className="font-medium text-[#b86b77] dark:text-[#d99ba5]">
+          <span className="font-semibold accent-text">
             {typedRole}
             <span className="animate-blink ml-0.5">|</span>
           </span>
@@ -202,11 +205,10 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
             href="#projects"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className={`group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
-              dark
-                ? "bg-[#f5f0eb] text-[#0b090e] hover:bg-[#d99ba5]"
-                : "bg-[#1c171e] text-[#faf8f5] hover:bg-[#b86b77]"
-            }`}
+            className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide text-white shadow-[0_10px_28px_var(--glow)] transition-all duration-300"
+            style={{
+              background: "linear-gradient(135deg, var(--accent), var(--accent-2))",
+            }}
           >
             <span>{t.hero.explore}</span>
             <ArrowUpRightIcon
@@ -222,8 +224,8 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
               whileTap={{ scale: 0.97 }}
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
                 dark
-                  ? "border-[#d99ba5]/35 bg-[#d99ba5]/10 text-[#f5f0eb] hover:border-[#d99ba5] hover:text-[#d99ba5]"
-                  : "border-[#b86b77]/35 bg-[#b86b77]/10 text-[#1c171e] hover:border-[#b86b77] hover:text-[#b86b77]"
+                  ? "border-[var(--accent)]/40 bg-[var(--accent)]/12 text-[#f5f0eb] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  : "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[#1c171e] hover:border-[var(--accent)] hover:text-[var(--accent)]"
               }`}
             >
               <FiFileText className="h-3.5 w-3.5" />
@@ -236,8 +238,8 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
             whileTap={{ scale: 0.97 }}
             className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 ${
               dark
-                ? "border-white/15 bg-white/[0.03] text-[#f5f0eb] hover:border-[#d99ba5]/50 hover:text-[#d99ba5]"
-                : "border-[#1c171e]/15 bg-white/70 text-[#1c171e] hover:border-[#b86b77]/50 hover:text-[#b86b77]"
+                ? "border-white/15 bg-white/[0.03] text-[#f5f0eb] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+                : "border-[#1c171e]/15 bg-white/70 text-[#1c171e] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
             }`}
           >
             {t.hero.contact}

@@ -15,31 +15,35 @@ export function SectionTitle({
 
   return (
     <div className="mb-14 text-center">
-      <div className="mb-4 inline-flex items-center gap-2.5">
+      <div
+        className={`mb-4 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1 backdrop-blur-md ${
+          dark
+            ? "border-white/[0.1] bg-white/[0.03]"
+            : "border-[#1c171e]/[0.09] bg-white/75"
+        }`}
+      >
+        <span
+          className="h-1.5 w-1.5 rounded-full animate-pulse"
+          style={{ backgroundColor: "var(--accent)" }}
+        />
         {index && (
-          <span className="font-mono-meta text-[11px] tracking-widest text-[#b86b77] dark:text-[#d99ba5]">
-            {index}
+          <span className="font-mono-meta text-[10px] tracking-widest accent-text">
+            {index} /
           </span>
         )}
-        <span className="h-px w-6 bg-[#b86b77]/40 dark:bg-[#d99ba5]/40" />
-        <span
-          className={`font-mono-meta text-[11px] font-medium uppercase tracking-[0.26em] ${
-            dark ? "text-[#d99ba5]" : "text-[#b86b77]"
-          }`}
-        >
+        <span className="font-mono-meta text-[10px] font-medium uppercase tracking-[0.22em] accent-text">
           {label}
         </span>
-        <span className="h-px w-6 bg-[#b86b77]/40 dark:bg-[#d99ba5]/40" />
       </div>
 
       <h2
-        className={`font-serif-display text-4xl font-medium tracking-tight leading-[1.1] sm:text-5xl lg:text-[54px] ${
+        className={`font-creative text-3xl font-bold tracking-[-0.03em] leading-[1.08] sm:text-5xl lg:text-[52px] ${
           dark ? "text-[#f5f0eb]" : "text-[#1c171e]"
         }`}
       >
         {title}{" "}
         {italicWord && (
-          <span className="italic font-normal text-[#b86b77] dark:text-[#d99ba5]">
+          <span className="font-serif-display italic font-medium tracking-normal accent-gradient-text animate-gradient-x">
             {italicWord}
           </span>
         )}
