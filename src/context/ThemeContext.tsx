@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type PaletteId = "rose" | "aurora" | "moonlight" | "matcha";
+export type PaletteId = "prism" | "rose" | "aurora" | "moonlight" | "matcha";
 
 export const PALETTES: { id: PaletteId; name: string; swatch: string }[] = [
+  { id: "prism", name: "Creative Prism", swatch: "linear-gradient(135deg,#f472b6,#60a5fa)" },
   { id: "rose", name: "Rose Dust", swatch: "linear-gradient(135deg,#d99ba5,#8b6b8f)" },
   { id: "aurora", name: "Aurora", swatch: "linear-gradient(135deg,#38bdf8,#a855f7)" },
   { id: "moonlight", name: "Moonlight", swatch: "linear-gradient(135deg,#93c5fd,#c4b5fd)" },
@@ -33,9 +34,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   });
 
   const [palette, setPalette] = useState<PaletteId>(() => {
-    if (typeof window === "undefined") return "rose";
+    if (typeof window === "undefined") return "prism";
     const saved = localStorage.getItem("cisa-palette") as PaletteId | null;
-    return saved && PALETTES.some((p) => p.id === saved) ? saved : "rose";
+    return saved && PALETTES.some((p) => p.id === saved) ? saved : "prism";
   });
 
   useEffect(() => {

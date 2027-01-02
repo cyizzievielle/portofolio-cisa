@@ -46,14 +46,33 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
 
   const EditorialPortrait = (
     <div className="relative mx-auto w-full max-w-[295px] animate-float">
+      {/* Subtle Creative Artboard Corner Crosshairs */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -left-3 -top-3 font-mono-meta text-[11px] leading-none ${muted} opacity-50`}
+      >
+        +
+      </span>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -bottom-3 -right-3 font-mono-meta text-[11px] leading-none ${muted} opacity-50`}
+      >
+        +
+      </span>
+
       <Tilt3DCard maxTilt={11}>
         <div
-          className={`relative w-full rounded-[24px] border p-3.5 backdrop-blur-xl transition-colors duration-300 ${
+          className={`creative-card relative w-full overflow-hidden rounded-[24px] border p-3.5 backdrop-blur-xl transition-colors duration-300 ${
             dark
-              ? "border-white/[0.09] bg-[#15111b]/82 shadow-[0_30px_80px_rgba(0,0,0,0.45)] hover:border-[#d99ba5]/45"
-              : "border-[#1c171e]/[0.09] bg-white/85 shadow-[0_24px_70px_rgba(28,23,30,0.06)] hover:border-[#b86b77]/45"
+              ? "border-white/[0.11] bg-[#13101a]/88 hover:border-[var(--accent)]/50"
+              : "border-[#1c171e]/[0.1] bg-white/88 shadow-[0_24px_70px_rgba(28,23,30,0.07)] hover:border-[var(--accent)]/50"
           }`}
         >
+          {/* Iridescent top edge highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-70"
+          />
           {/* Top editorial bar */}
           <div className="mb-2.5 flex items-center justify-between" style={{ transform: "translateZ(20px)" }}>
             <span className={`font-mono-meta text-[9px] uppercase tracking-[0.2em] ${muted}`}>
@@ -137,10 +156,10 @@ export function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif-display text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px] xl:text-[64px]"
+          className="font-creative text-[34px] font-bold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[54px] xl:text-[62px]"
         >
           {t.hero.greeting}{" "}
-          <span className="italic font-normal accent-gradient-text animate-gradient-x">
+          <span className="font-serif-display italic font-medium tracking-normal accent-gradient-text animate-gradient-x">
             Cisa Livia
           </span>{" "}
           Virnandyka.
