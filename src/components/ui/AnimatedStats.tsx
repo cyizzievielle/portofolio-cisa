@@ -38,7 +38,7 @@ export function AnimatedStats() {
   const { dark } = useTheme();
   const { t } = useLanguage();
   const stats: StatItem[] = [
-    { target: 20, suffix: "+", label: t.hero.stats.projects, duration: 1500 },
+    { target: 33, suffix: "+", label: t.hero.stats.projects, duration: 1500 },
     { target: 3, suffix: "+", label: t.hero.stats.years, duration: 1200 },
     { target: 3, suffix: "+", label: t.hero.stats.experiences, duration: 1350 },
   ];
